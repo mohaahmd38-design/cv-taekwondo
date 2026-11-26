@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV Taekwondo Hamed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@700&text=%ED%83%9C%EA%B6%8C%EB%8F%84%ED%95%98%EB%82%98%EB%91%98%EC%85%8B%EB%84%B7%EB%8B%A4%EC%84%AF%EC%97%AC%EA%B0%90%EC%82%AC%ED%95%A9%EB%8B%88%20%C2%B7%EC%98%88%EC%9D%98%EC%97%BC%EC%B9%98%EC%9D%B8%EB%82%B4%EA%B7%B9%EA%B8%B0%EB%B0%B1%EC%A0%88%EB%B6%88%EA%B5%B4&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion : CV de sportif, fier et net, lisible par un recruteur
+   IDEA   le dojang : dobok blanc, ceinture noire brodée d'or, tapis rouge et bleu, compte coréen
+   PICTURE le nœud de ceinture noire en tête, puis la ceinture qui se déroule le long du CV
+   COLOUR blanc dobok, noir ceinture, or broderie ; rouge hong et bleu chung en accents
+   TYPE   Anton (lettrage de club) + Archivo ; Noto Sans KR pour le coréen
+   LAYOUT tête noire : nom à gauche, nœud à droite ; puis rail de ceinture à gauche et cartes à droite ; pile sous 760px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f11);--ink:light-dark(#111114,#f1f1f3);--mute:light-dark(#4b4d57,#b4b6c0);--line:light-dark(#e3e3e8,#2a2a31);--card:light-dark(#ffffff,#17171b);--soft:light-dark(#f4f4f6,#1d1d22);--red:#d7262f;--blue:#1a4fb5;--gold:#d9b24a;--belt:#0c0c0e}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance}
+h2{font:400 clamp(30px,4.4vw,44px)/1.05 Anton,Impact,sans-serif;letter-spacing:.01em}
+h3{font-size:18px;font-weight:800}
+p{margin:0}
+.kr{font-family:"Noto Sans KR",system-ui,sans-serif;font-weight:700}
+:root:not([data-lang=en]) .en{display:none}
+:root[data-lang=en] .fr{display:none}
+nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:20px;height:60px;padding:0 max(5vw,16px);color:#fff;background:#0c0c0e repeating-linear-gradient(180deg,transparent 0 9px,#ffffff07 9px 10px);box-shadow:0 1px 0 #ffffff12,0 8px 20px #0000002e}
+nav::after{content:"";position:absolute;left:0;right:0;bottom:6px;border-bottom:1px dashed #d9b24a66;pointer-events:none}
+.brand{font:400 19px Anton,Impact,sans-serif;letter-spacing:.04em;text-decoration:none;white-space:nowrap;color:#fff}
+.brand span{color:var(--gold)}
+.links{display:flex;gap:2px;margin-left:auto}
+.links a{position:relative;text-decoration:none;font-weight:600;font-size:14.5px;color:#ffffffb0;padding:10px;border-radius:6px;white-space:nowrap;transition:color .2s}
+.links a::after{content:"";position:absolute;left:10px;right:10px;bottom:5px;height:2px;border-radius:2px;background:var(--gold);transform:scaleX(0);transition:transform .25s}
+.links a:hover,.links a:focus-visible,.links a.act{color:#fff;outline:none}
+.links a:hover::after,.links a:focus-visible::after,.links a.act::after{transform:scaleX(1)}
+.tools{display:flex;align-items:center;gap:8px;flex:none}
+.lang{display:inline-flex;gap:2px;padding:3px;border-radius:999px;border:1px solid #ffffff30;background:#ffffff0d;cursor:pointer}
+.lang span{display:grid;place-items:center;min-width:38px;min-height:34px;padding:0 8px;border-radius:999px;font:800 13px Archivo,system-ui,sans-serif;color:#ffffff99;transition:background .2s,color .2s}
+:root:not([data-lang=en]) .lang .l-fr,:root[data-lang=en] .lang .l-en{background:var(--gold);color:#111}
+.lang:focus-visible,.menu:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.menu{display:none;align-items:center;gap:8px;min-height:42px;padding:0 14px;border-radius:999px;border:1px solid #ffffff30;background:transparent;color:#fff;font:700 14px Archivo,system-ui,sans-serif;cursor:pointer}
+.menu i{display:block;width:16px;height:2px;background:currentColor;box-shadow:0 -5px 0 currentColor,0 5px 0 currentColor;transition:box-shadow .2s}
+nav.open .menu i{box-shadow:none}
+@media (max-width:900px){
+.links{position:absolute;top:60px;left:0;right:0;margin:0;flex-direction:column;gap:0;background:#0c0c0e;padding:4px max(5vw,16px) 14px;display:none;box-shadow:0 14px 24px #00000059;border-top:1px solid #ffffff14}
+nav.open .links{display:flex}
+.links a{padding:14px 2px;border-bottom:1px solid #ffffff12;font-size:16px}
+.links a::after{left:2px;right:auto;width:28px;bottom:8px}
+.menu{display:inline-flex}
+.tools{margin-left:auto}
+}
+@media (max-width:420px){.brand{font-size:16px}.menu b{display:none}}
+.hg{position:fixed;left:0;top:0;z-index:50;pointer-events:none;font-family:"Noto Sans KR",system-ui,sans-serif;font-weight:700;color:var(--ink);opacity:0;will-change:transform,opacity}
+.hg.dk{color:#ffffff}
+.hero{background:#0b0b0c;color:#fff;position:relative;overflow:hidden}
+.hgrid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(32px,5vw,64px) max(5vw,16px) 24px}
+.tag{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:15px;color:var(--gold)}
+.tag .kr{color:var(--red);font-size:20px}
+.hero h1{font:400 clamp(52px,8vw,96px)/.95 Anton,Impact,sans-serif;margin:16px 0 14px;letter-spacing:.005em}
+.hero h1 span{display:block;font-size:.5em;color:#d6d6dc;letter-spacing:.02em}
+.role{font-size:clamp(17px,2vw,20px);font-weight:800}
+.lede{margin-top:10px;color:#c9c9d1;max-width:32em;font-size:17px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:8px;font-weight:800;text-decoration:none;border:2px solid #fff;color:#fff}
+.btn.g{background:var(--gold);border-color:var(--gold);color:#111}
+.btn:hover,.btn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.knot svg{display:block;width:100%;height:auto;max-height:420px}
+.mat{height:34px;background:repeating-linear-gradient(90deg,#183f92 0 68px,#a51f27 68px 136px);border-top:3px solid #000}
+.track{position:relative;max-width:1180px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px) 40px calc(max(5vw,16px) + 76px)}
+.belt{position:absolute;left:calc(max(5vw,16px) + 14px);top:0;width:40px;height:100%;overflow:hidden;z-index:2;border-radius:0 0 3px 3px}
+.belt .cloth{position:absolute;left:0;top:0;width:100%;background:var(--belt) repeating-linear-gradient(90deg,transparent 0 6px,#ffffff12 6px 7px);box-shadow:inset 3px 0 0 #2b2b31,inset -3px 0 0 #000}
+.belt .emb{position:absolute;left:0;width:100%;writing-mode:vertical-rl;text-align:center;color:var(--gold);font:400 15px/40px Anton,Impact,sans-serif;letter-spacing:.18em;white-space:nowrap}
+.belt .emb.top{top:22px}
+.belt .emb.end{bottom:26px}
+.belt .emb.end .kr{letter-spacing:.1em;font-size:15px}
+.coil{position:absolute;left:calc(max(5vw,16px) + 6px);top:0;width:56px;height:56px;margin-top:-28px;border-radius:50%;background:repeating-radial-gradient(circle,#0c0c0e 0 4px,#34343b 4px 5px);box-shadow:0 6px 12px #0006;z-index:3;transition:opacity .3s}
+.done .coil{opacity:0}
+.sec{position:relative;padding:22px 0 30px}
+.sec::before{content:"";position:absolute;left:-36px;top:46px;width:28px;height:4px;background:var(--gold);border-radius:2px}
+.num{display:flex;align-items:baseline;gap:10px;color:var(--red);font-weight:800;font-size:15px;margin-bottom:8px}
+.num .kr{font-size:18px}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:clamp(20px,3vw,34px);margin-top:16px;box-shadow:6px 6px 0 var(--ink)}
+.big{font-size:clamp(18px,2vw,21px);line-height:1.5}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:start}
+.facts{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);border-top:1px solid var(--line)}
+.facts dt,.facts dd{margin:0;padding:10px 0;border-bottom:1px solid var(--line)}
+.facts dt{font-weight:800;color:var(--mute);padding-right:16px}
+.ten{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;padding-bottom:18px;border-bottom:3px solid var(--ink);margin-bottom:6px}
+.ten strong{font:400 clamp(64px,9vw,104px)/.85 Anton,Impact,sans-serif;color:var(--red)}
+.ten > span{font-weight:800;font-size:18px;max-width:22em}
+.medals{list-style:none;margin:0;padding:0}
+.medals li{display:grid;grid-template-columns:52px minmax(0,1fr) max-content;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.medals li:last-child{border-bottom:0}
+.disc{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:400 18px Anton,Impact,sans-serif;color:#111;box-shadow:inset 0 -4px 0 #0003,inset 0 3px 0 #fff6}
+.disc.or{background:#e2b93b}.disc.ar{background:#c3c8d0}.disc.br{background:#c27c45}.disc.de{background:var(--soft);color:var(--ink);border:2px solid var(--ink);box-shadow:none;font-size:15px}
+.medals small{display:block;color:var(--mute);font-size:15px}
+.when{font-weight:800;white-space:nowrap;color:var(--mute);font-size:15px}
+.intl{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.intl div{flex:1 1 240px;background:var(--soft);border-radius:10px;padding:14px 16px;border-left:0}
+.intl b{display:block;font-size:17px}
+.intl span{color:var(--mute);font-size:15px}
+.row{display:grid;grid-template-columns:10em minmax(0,1fr);gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .when{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:19px;color:var(--blue)}
+:root[data-theme=dark] .row .when{color:#7fa4ff}
+.where{color:var(--mute);margin-top:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.box{border:2px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.box .k{color:var(--red);font-weight:800;font-size:14px}
+.box a{font-weight:800;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chips > span{background:var(--soft);border-radius:8px;padding:5px 10px;font-size:15px;font-weight:600}
+.bow{background:#0b0b0c;color:#fff}
+.bgrid{max-width:1180px;margin:0 auto;padding:clamp(32px,5vw,64px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.bow h2{color:#fff}
+.bow .kr.thanks{font-size:clamp(28px,4vw,40px);color:var(--gold);display:block;margin-bottom:10px}
+.bow p{color:#c9c9d1;margin-top:12px;max-width:30em;font-size:17px}
+.contact{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.contact li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:12px 16px;border:2px solid #ffffff2e;border-radius:10px}
+.contact b{color:var(--gold)}
+.contact a,.contact span{overflow-wrap:anywhere;font-weight:600}
+footer{max-width:1180px;margin:0 auto;padding:16px max(5vw,16px) 28px;color:#a9a9b3;font-size:14px;border-top:1px solid #ffffff22}
+@media (prefers-reduced-motion:no-preference){
+.js .sec .card,.js .sec .num,.js .sec h2{transition:opacity .55s,transform .55s cubic-bezier(.2,.8,.2,1)}
+.js .sec:not(.on) .card,.js .sec:not(.on) .num,.js .sec:not(.on) h2{opacity:0;transform:translateX(-26px)}
+.js .sec:not(.on)::before{transform:scaleX(0)}
+.sec::before{transform-origin:left;transition:transform .4s}
+.js .sec.on h2{transition-delay:.08s}.js .sec.on .card{transition-delay:.16s}
+}
+@media (max-width:760px){
+.hgrid,.two,.bgrid{grid-template-columns:minmax(0,1fr)}
+.knot svg{max-height:300px}
+.track{padding-left:calc(max(5vw,16px) + 48px)}
+.belt{width:26px;left:calc(max(5vw,16px) + 6px)}
+.belt .emb{font-size:12px;line-height:26px}
+.coil{width:40px;height:40px;margin-top:-20px;left:calc(max(5vw,16px) - 1px)}
+.sec::before{left:-24px;width:18px}
+}
+@media (max-width:560px){
+.medals li{grid-template-columns:46px minmax(0,1fr)}
+.medals .when{grid-column:2}
+.row{grid-template-columns:minmax(0,1fr);gap:4px}
+.contact li{grid-template-columns:minmax(0,1fr);gap:2px}
+.card{box-shadow:4px 4px 0 var(--ink)}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Sections du CV">
+  <a class="brand" href="#top">MOHAMED-ALI <span>HAMED</span></a>
+  <div class="links" id="links"><a href="#profil"><span class="fr">Profil</span><span class="en" lang="en">Profile</span></a><a href="#palmares"><span class="fr">Palmarès</span><span class="en" lang="en">Achievements</span></a><a href="#formation"><span class="fr">Formation</span><span class="en" lang="en">Education</span></a><a href="#experience"><span class="fr">Expérience</span><span class="en" lang="en">Experience</span></a><a href="#projets"><span class="fr">Projets</span><span class="en" lang="en">Projects</span></a><a href="#competences"><span class="fr">Compétences</span><span class="en" lang="en">Skills</span></a><a href="#contact">Contact</a></div>
+  <div class="tools">
+    <button class="lang" id="lang" type="button"><span class="l-fr">FR</span><span class="l-en">EN</span></button>
+    <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links"><i></i><b>Menu</b></button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hgrid">
+    <div>
+      <span class="tag"><span class="kr">태권도</span> <span class="fr">Taekwondo depuis 10 ans</span><span class="en" lang="en">10 years of taekwondo</span></span>
+      <h1><span>Mohamed-Ali</span>HAMED</h1>
+      <p class="role"><span class="fr">Étudiant en BTS SIO · recherche un stage du 31 mai au 2 juillet 2027</span><span class="en" lang="en">BTS SIO student (IT services) · seeking an internship from May 31 to July 2, 2027</span></p>
+      <p class="lede"><span class="fr">Vice-champion de France juniors de taekwondo et étudiant en informatique. Faites défiler : la ceinture se déroule et dévoile mon parcours.</span><span class="en" lang="en">French junior taekwondo vice-champion and IT student. Scroll down: the belt unrolls and reveals my journey.</span></p>
+      <div class="btns">
+        <a class="btn g" href="#profil"><span class="fr">Dérouler la ceinture</span><span class="en" lang="en">Unroll the belt</span></a>
+        <a class="btn" href="#contact"><span class="fr">Me contacter</span><span class="en" lang="en">Contact me</span></a>
+      </div>
+    </div>
+    <div class="knot">
+      <svg viewBox="0 0 480 370" role="img" aria-label="Nœud de ceinture noire brodée d'or">
+        <ellipse cx="240" cy="352" rx="170" ry="10" fill="#000" opacity=".6"/>
+        <rect x="0" y="98" width="480" height="60" fill="#151518"/>
+        <rect x="0" y="98" width="480" height="5" fill="#34343b"/>
+        <rect x="0" y="112" width="480" height="58" fill="#0c0c0e"/>
+        <rect x="0" y="112" width="480" height="4" fill="#2c2c33"/>
+        <g fill="none" stroke="#ffffff14" stroke-width="1"><path d="M0 124H480M0 134H480M0 144H480M0 154H480M0 164H480"/></g>
+        <g transform="translate(206,154) rotate(20)">
+          <rect x="-29" y="0" width="58" height="196" fill="#0c0c0e"/>
+          <rect x="-29" y="0" width="7" height="196" fill="#24242a"/>
+          <g stroke="#ffffff14"><path d="M-14 0V196M0 0V196M14 0V196"/></g>
+          <text x="0" y="0" transform="translate(5,108) rotate(90)" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="14" letter-spacing="1.5" fill="#d9b24a">MOHAMED-ALI HAMED</text>
+        </g>
+        <g transform="translate(274,154) rotate(-20)">
+          <rect x="-29" y="0" width="58" height="196" fill="#0c0c0e"/>
+          <rect x="22" y="0" width="7" height="196" fill="#000"/>
+          <g stroke="#ffffff14"><path d="M-14 0V196M0 0V196M14 0V196"/></g>
+          <text x="0" y="0" transform="translate(-6,150) rotate(90)" text-anchor="middle" font-family="'Noto Sans KR',sans-serif" font-weight="700" font-size="20" letter-spacing="4" fill="#d9b24a">태권도</text>
+        </g>
+        <path d="M196 96 Q240 78 284 96 L292 172 Q240 190 188 172 Z" fill="#141417"/>
+        <path d="M196 96 Q240 78 284 96 L280 112 Q240 98 200 112 Z" fill="#2f2f36"/>
+        <path d="M204 130 Q240 146 276 130" stroke="#000" stroke-width="5" fill="none"/>
+        <path d="M216 104 L226 178 M264 104 L254 178" stroke="#000" stroke-width="3" opacity=".7"/>
+      </svg>
+    </div>
+  </div>
+  <div class="mat" aria-hidden="true"></div>
+</header>
+
+<main class="track" id="track">
+  <div class="belt" aria-hidden="true">
+    <div class="cloth" id="cloth">
+      <div class="emb top">MOHAMED-ALI HAMED</div>
+      <div class="emb end"><span class="kr">태권도</span> · TKD IDA</div>
+    </div>
+  </div>
+  <div class="coil" id="coil" aria-hidden="true"></div>
+
+  <section class="sec" id="profil">
+    <div class="num"><span class="kr">하나</span> Hana</div>
+    <h2><span class="fr">Profil</span><span class="en" lang="en">Profile</span></h2>
+    <div class="card two">
+      <p class="big"><span class="fr">Étudiant en 1re année de BTS SIO, je recherche un stage en informatique (support, réseaux ou développement). Passionné de web et de cybersécurité, je mène mes projets de A à Z, du design à la mise en ligne. Sur le tatami comme en informatique : rigueur, régularité, persévérance.</span><span class="en" lang="en">First-year BTS SIO student (2-year degree in IT services), I am looking for an IT internship (support, networks or development). Passionate about web and cybersecurity, I run my projects from A to Z, from design to going live. On the mat as in IT: rigour, consistency, perseverance.</span></p>
+      <dl class="facts">
+        <dt><span class="fr">Domicile</span><span class="en" lang="en">Home</span></dt><dd>L'Isle-d'Abeau (38080)</dd>
+        <dt><span class="fr">Formation</span><span class="en" lang="en">Education</span></dt><dd><span class="fr">BTS SIO, 1re année</span><span class="en" lang="en">BTS SIO, 1st year</span></dd>
+        <dt><span class="fr">Stage</span><span class="en" lang="en">Internship</span></dt><dd><span class="fr">31 mai – 2 juillet 2027</span><span class="en" lang="en">May 31 – July 2, 2027</span></dd>
+        <dt>Club</dt><dd>Taekwondo L'Isle-d'Abeau</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec" id="palmares">
+    <div class="num"><span class="kr">둘</span> Dul</div>
+    <h2><span class="fr">Palmarès taekwondo</span><span class="en" lang="en">Taekwondo achievements</span></h2>
+    <div class="card">
+      <div class="ten"><strong><span class="fr">10 ans</span><span class="en" lang="en">10 years</span></strong><span><span class="fr">de pratique en compétition, entraîneur assistant au club, diplôme d'instructeur fédéral en cours</span><span class="en" lang="en">of competitive practice, assistant coach at the club, federal instructor diploma in progress</span></span></div>
+      <ul class="medals">
+        <li><span class="disc ar" aria-label="Argent">2</span><div><h3><span class="fr">Vice-champion de France juniors (−45 kg)</span><span class="en" lang="en">French junior vice-champion (−45 kg)</span></h3><small><span class="fr">Championnat de France cadets-juniors, Bordeaux</span><span class="en" lang="en">French cadet and junior championships, Bordeaux</span></small></div><span class="when"><span class="fr">13 avril 2024</span><span class="en" lang="en">April 13, 2024</span></span></li>
+        <li><span class="disc br" aria-label="Bronze">3</span><div><h3><span class="fr">Médaille de bronze aux championnats de France juniors (−51 kg)</span><span class="en" lang="en">Bronze medal, French junior championships (−51 kg)</span></h3><small><span class="fr">Championnat de France cadets-juniors, Chartres</span><span class="en" lang="en">French cadet and junior championships, Chartres</span></small></div><span class="when"><span class="fr">26–27 avril 2025</span><span class="en" lang="en">April 26–27, 2025</span></span></li>
+        <li><span class="disc or" aria-label="Or">1</span><div><h3><span class="fr">Champion de région Auvergne-Rhône-Alpes juniors (−45 kg)</span><span class="en" lang="en">Auvergne-Rhône-Alpes regional junior champion (−45 kg)</span></h3><small><span class="fr">Championnat de région, Chadrac</span><span class="en" lang="en">Regional championships, Chadrac</span></small></div><span class="when"><span class="fr">17 déc. 2023</span><span class="en" lang="en">Dec. 17, 2023</span></span></li>
+        <li><span class="disc ar" aria-label="Argent">2</span><div><h3><span class="fr">Médaille d'argent à l'Open labellisé Île-de-France</span><span class="en" lang="en">Silver medal, Île-de-France labelled Open</span></h3><small><span class="fr">Open IDF, Paris</span><span class="en" lang="en">IDF Open, Paris</span></small></div><span class="when"><span class="fr">17 nov. 2024</span><span class="en" lang="en">Nov. 17, 2024</span></span></li>
+        <li><span class="disc br" aria-label="Bronze">3</span><div><h3><span class="fr">3e de la Coupe de l'Ambassadeur de Corée (−55 kg)</span><span class="en" lang="en">3rd place, Korean Ambassador's Cup (−55 kg)</span></h3><small><span class="fr">Stade Pierre de Coubertin, Paris · 3 victoires</span><span class="en" lang="en">Stade Pierre de Coubertin, Paris · 3 wins</span></small></div><span class="when"><span class="fr">déc. 2024</span><span class="en" lang="en">Dec. 2024</span></span></li>
+        <li><span class="disc br" aria-label="Bronze">3</span><div><h3><span class="fr">Médaille de bronze au championnat de région</span><span class="en" lang="en">Bronze medal, regional championships</span></h3><small><span class="fr">Championnat de région AURA, Valence</span><span class="en" lang="en">AURA regional championships, Valence</span></small></div><span class="when"><span class="fr">4 déc. 2022</span><span class="en" lang="en">Dec. 4, 2022</span></span></li>
+      </ul>
+      <div class="intl">
+        <div><b>Dutch Open</b><span><span class="fr">Eindhoven, Pays-Bas · 8–9 mars 2025 · tournoi international G2</span><span class="en" lang="en">Eindhoven, Netherlands · March 8–9, 2025 · G2 international tournament</span></span></div>
+        <div><b>Belgian Open</b><span><span class="fr">Belgique · 15–16 mars 2025 · tournoi international</span><span class="en" lang="en">Belgium · March 15–16, 2025 · international tournament</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="formation">
+    <div class="num"><span class="kr">셋</span> Set</div>
+    <h2><span class="fr">Formation</span><span class="en" lang="en">Education</span></h2>
+    <div class="card">
+      <div class="row"><span class="when"><span class="fr">2026 – auj.</span><span class="en" lang="en">2026 – now</span></span><div><h3><span class="fr">BTS SIO · Services informatiques aux organisations</span><span class="en" lang="en">BTS SIO · IT services for organisations (2-year degree)</span></h3><p class="where">Lycée Ella Fitzgerald, Saint-Romain-en-Gal</p></div></div>
+      <div class="row"><span class="when">2026</span><div><h3><span class="fr">Baccalauréat général</span><span class="en" lang="en">French general baccalaureate</span></h3><p class="where"><span class="fr">Spécialités Numérique et sciences informatiques, Mathématiques · Lycée Philibert Delorme</span><span class="en" lang="en">Majors: Computer science (NSI), Mathematics · Lycée Philibert Delorme</span></p></div></div>
+      <div class="row"><span class="when"><span class="fr">En cours</span><span class="en" lang="en">Ongoing</span></span><div><h3><span class="fr">Diplôme d'instructeur fédéral de taekwondo</span><span class="en" lang="en">Federal taekwondo instructor diploma</span></h3><p class="where"><span class="fr">Formation fédérale</span><span class="en" lang="en">Federation training</span></p></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="experience">
+    <div class="num"><span class="kr">넷</span> Net</div>
+    <h2><span class="fr">Expérience</span><span class="en" lang="en">Experience</span></h2>
+    <div class="card">
+      <div class="row"><span class="when"><span class="fr">En cours</span><span class="en" lang="en">Ongoing</span></span><div><h3><span class="fr">Entraîneur assistant de taekwondo</span><span class="en" lang="en">Assistant taekwondo coach</span></h3><p class="where"><span class="fr">Taekwondo L'Isle-d'Abeau (TKD IDA) · aide à l'encadrement des entraînements</span><span class="en" lang="en">Taekwondo L'Isle-d'Abeau (TKD IDA) · helping run training sessions</span></p></div></div>
+      <div class="row"><span class="when"><span class="fr">En cours</span><span class="en" lang="en">Ongoing</span></span><div><h3><span class="fr">Vendeur indépendant</span><span class="en" lang="en">Independent seller</span></h3><p class="where">Vinted</p></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="projets">
+    <div class="num"><span class="kr">다섯</span> Daseot</div>
+    <h2><span class="fr">Projets</span><span class="en" lang="en">Projects</span></h2>
+    <div class="card grid">
+      <div class="box"><span class="k"><span class="fr">Projet personnel</span><span class="en" lang="en">Personal project</span></span><h3>Eternity Optique</h3><p><span class="fr">Site web, design des lunettes et film promotionnel d'une marque de lunettes de traduction imaginaire.</span><span class="en" lang="en">Website, glasses design and promo film for an imaginary translation-glasses brand.</span></p><a href="https://eternityoptique.netlify.app">eternityoptique.netlify.app</a></div>
+      <div class="box"><span class="k">BTS SIO</span><h3><span class="fr">Exposé OWASP</span><span class="en" lang="en">OWASP presentation</span></h3><p><span class="fr">Page HTML/CSS sur les 10 principaux risques de sécurité web.</span><span class="en" lang="en">HTML/CSS page on the 10 main web security risks.</span></p></div>
+      <div class="box"><span class="k"><span class="fr">Projet personnel</span><span class="en" lang="en">Personal project</span></span><h3><span class="fr">CV web animés</span><span class="en" lang="en">Animated web CVs</span></h3><p><span class="fr">Pages déroulantes animées en HTML, CSS et JavaScript, dont celle-ci.</span><span class="en" lang="en">Animated scrolling pages in HTML, CSS and JavaScript, including this one.</span></p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="competences">
+    <div class="num"><span class="kr">여섯</span> Yeoseot</div>
+    <h2><span class="fr">Compétences et langues</span><span class="en" lang="en">Skills and languages</span></h2>
+    <div class="card grid">
+      <div class="box"><span class="k">Web</span><div class="chips"><span>HTML5</span><span>CSS3</span><span><span class="fr">Git et GitHub</span><span class="en" lang="en">Git and GitHub</span></span><span>Netlify</span></div></div>
+      <div class="box"><span class="k"><span class="fr">Systèmes et sécurité</span><span class="en" lang="en">Systems and security</span></span><div class="chips"><span>VM Windows</span><span>VM Linux</span><span>OWASP Top 10</span></div></div>
+      <div class="box"><span class="k"><span class="fr">Outils</span><span class="en" lang="en">Tools</span></span><div class="chips"><span><span class="fr">Scripts d'automatisation</span><span class="en" lang="en">Automation scripts</span></span><span><span class="fr">Montage vidéo</span><span class="en" lang="en">Video editing</span></span><span>Design</span></div></div>
+      <div class="box"><span class="k"><span class="fr">Savoir-être</span><span class="en" lang="en">Soft skills</span></span><div class="chips"><span><span class="fr">Rigueur</span><span class="en" lang="en">Rigour</span></span><span><span class="fr">Persévérance</span><span class="en" lang="en">Perseverance</span></span><span><span class="fr">Esprit d'équipe</span><span class="en" lang="en">Team spirit</span></span><span><span class="fr">Relation client</span><span class="en" lang="en">Customer relations</span></span></div></div>
+      <div class="box"><span class="k"><span class="fr">Langues</span><span class="en" lang="en">Languages</span></span><div class="chips"><span><span class="fr">Français : langue maternelle</span><span class="en" lang="en">French: native</span></span><span><span class="fr">Anglais : B2</span><span class="en" lang="en">English: B2</span></span></div></div>
+      <div class="box"><span class="k"><span class="fr">Centres d'intérêt</span><span class="en" lang="en">Interests</span></span><div class="chips"><span>Taekwondo</span><span><span class="fr">Cybersécurité</span><span class="en" lang="en">Cybersecurity</span></span><span><span class="fr">Création web et vidéo</span><span class="en" lang="en">Web and video creation</span></span></div></div>
+    </div>
+  </section>
+</main>
+
+<section class="bow" id="contact">
+  <div class="bgrid">
+    <div>
+            <h2><span class="fr">La ceinture est déroulée. On se salue ?</span><span class="en" lang="en">The belt is unrolled. Shall we bow?</span></h2>
+      <p><span class="fr">Je suis disponible pour un stage du 31 mai au 2 juillet 2027.</span><span class="en" lang="en">I am available for an internship from May 31 to July 2, 2027.</span></p>
+    </div>
+    <ul class="contact">
+      <li><b><span class="fr">Téléphone</span><span class="en" lang="en">Phone</span></b><span>06 89 16 20 49</span></li>
+      <li><b><span class="fr">E-mail</span><span class="en" lang="en">Email</span></b><a href="mailto:mohaahmd38@gmail.com">mohaahmd38@gmail.com</a></li>
+      <li><b><span class="fr">Ville</span><span class="en" lang="en">City</span></b><span>L'Isle-d'Abeau (38080)</span></li>
+    </ul>
+  </div>
+  <footer><span class="fr">CV de Mohamed-Ali Hamed · 2026</span><span class="en" lang="en">CV of Mohamed-Ali Hamed · 2026</span></footer>
+</section>
+
+<script>
+{
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.classList.add('js');
+  const track = document.getElementById('track');
+  const cloth = document.getElementById('cloth');
+  const belt = cloth.parentElement;
+  const coil = document.getElementById('coil');
+  const secs = [...document.querySelectorAll('.sec')];
+  let ticking = false;
+
+  const update = () => {
+    ticking = false;
+    const H = track.offsetHeight;
+    cloth.style.height = H + 'px';
+    const top = track.getBoundingClientRect().top;
+    const atEnd = window.scrollY + window.innerHeight >= root.scrollHeight - 4;
+    let len = reduce ? H : window.innerHeight * 0.9 - top;
+    if (atEnd) len = H;
+    len = Math.max(0, Math.min(H, len));
+    belt.style.height = len + 'px';
+    coil.style.transform = 'translateY(' + len + 'px) rotate(' + (len * 0.8) + 'deg)';
+    track.classList.toggle('done', len >= H - 1);
+    secs.forEach(s => s.classList.toggle('on', reduce || s.offsetTop + 40 < len));
+  };
+  const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  window.addEventListener('scroll', ask, { passive: true });
+  const sizeObs = new ResizeObserver(ask);
+  sizeObs.observe(track);
+  update();
+  const langBtn = document.getElementById('lang');
+  const setLang = l => {
+    root.dataset.lang = l;
+    root.lang = l;
+    langBtn.setAttribute('aria-label', l === 'en' ? 'Afficher le CV en français' : 'Show the CV in English');
+    document.title = l === 'en' ? 'Taekwondo CV Hamed' : 'CV Taekwondo Hamed';
+    try { localStorage.setItem('cv-lang', l); } catch (e) {}
+    ask();
+  };
+  langBtn.addEventListener('click', () => setLang(root.dataset.lang === 'en' ? 'fr' : 'en'));
+  let saved = 'fr';
+  try { saved = localStorage.getItem('cv-lang') || 'fr'; } catch (e) {}
+  if (location.hash === '#en') saved = 'en';
+  setLang(saved);
+  const nav = document.querySelector('nav');
+  const menu = document.getElementById('menu');
+  const closeMenu = () => { nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); };
+  menu.addEventListener('click', () => { const o = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', String(o)); });
+  const navLinks = [...document.querySelectorAll('.links a')];
+  navLinks.forEach(a => a.addEventListener('click', closeMenu));
+  const spy = () => {
+    let cur = '';
+    navLinks.forEach(a => { const el = document.querySelector(a.getAttribute('href')); if (el && el.getBoundingClientRect().top < 140) cur = a.getAttribute('href'); });
+    if (window.scrollY + window.innerHeight >= root.scrollHeight - 4) cur = '#contact';
+    navLinks.forEach(a => a.classList.toggle('act', a.getAttribute('href') === cur));
+  };
+  window.addEventListener('scroll', spy, { passive: true });
+  spy();
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (fine && !reduce) {
+    const glyphs = [...'태권도예의염치인내극기백절불굴'];
+    let lx = -999, ly = -999, lt = 0, live = 0;
+    const spawn = (x, y, dark) => {
+      const g = document.createElement('span');
+      g.className = dark ? 'hg dk' : 'hg';
+      g.setAttribute('aria-hidden', 'true');
+      g.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+      const size = 16 + Math.random() * 12;
+      g.style.fontSize = size + 'px';
+      const ox = x + (Math.random() - .5) * 24 - size / 2, oy = y + (Math.random() - .5) * 16 - size / 2;
+      const rot = (Math.random() - .5) * 24;
+      document.body.appendChild(g);
+      live++;
+      const peak = dark ? .16 : .12;
+      const anim = g.animate([
+        { transform: 'translate(' + ox + 'px,' + oy + 'px) rotate(' + rot + 'deg) scale(.8)', opacity: 0 },
+        { transform: 'translate(' + ox + 'px,' + (oy - 10) + 'px) rotate(' + rot + 'deg) scale(1)', opacity: peak, offset: .25 },
+        { transform: 'translate(' + ox + 'px,' + (oy - 34) + 'px) rotate(' + (rot * 1.6) + 'deg) scale(1.05)', opacity: 0 }
+      ], { duration: 1500, easing: 'ease-out' });
+      anim.onfinish = () => { g.remove(); live--; };
+    };
+    window.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      const now = performance.now(), dx = e.clientX - lx, dy = e.clientY - ly;
+      if (now - lt < 110 || dx * dx + dy * dy < 2500 || live > 10) return;
+      lx = e.clientX; ly = e.clientY; lt = now;
+      const t = e.target;
+      const dark = !!(t && t.closest && t.closest('.hero,.bow,nav'));
+      spawn(e.clientX, e.clientY, dark);
+    }, { passive: true });
+  }
+}
+</script>
+</body>
+</html>
