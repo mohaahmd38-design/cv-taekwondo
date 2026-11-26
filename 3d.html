@@ -64,13 +64,13 @@ body.leaving::after{content:"";position:fixed;inset:0;z-index:999;background:#07
 <body>
 <canvas id="scene" aria-hidden="true"></canvas>
 <div class="top">
-  <b>MOHAMED-ALI <span>HAMED</span></b>
+  <b><span>HAMED</span> MOHAMED-ALI</b>
   <div class="bar" aria-hidden="true"><i id="prog"></i></div>
   <a class="view" href="https://mohaahmd38-design.github.io/cv-taekwondo/" aria-label="Revenir à la version normale"><span>Normal</span><span class="on">3D</span></a>
   <button class="lang" id="lang" type="button" aria-label="Changer de langue"><span class="l-fr">FR</span><span class="l-en">EN</span></button>
 </div>
 
-<div class="hint" id="hint"><span>Mohamed-Ali HAMED</span><span class="fr">Étudiant en BTS SIO · <em>faites défiler</em> : la ceinture se déroule</span><span class="en" lang="en">BTS SIO student · <em>scroll down</em>: the belt unrolls</span></div>
+<div class="hint" id="hint"><span>HAMED Mohamed-Ali</span><span class="fr">Étudiant en BTS SIO · <em>faites défiler</em> : la ceinture se déroule</span><span class="en" lang="en">BTS SIO student · <em>scroll down</em>: the belt unrolls</span></div>
 
 <div class="cards" id="cards">
   <article class="c3"><div class="n">하나 · Hana</div><h2><span class="fr">Profil</span><span class="en" lang="en">Profile</span></h2><p><span class="fr">Étudiant en 1re année de BTS SIO, je recherche un stage en informatique (support, réseaux ou développement) du <strong>31 mai au 2 juillet 2027</strong>. Passionné de web et de cybersécurité.</span><span class="en" lang="en">First-year BTS SIO student (2-year IT degree), I am looking for an IT internship (support, networks or development) from <strong>May 31 to July 2, 2027</strong>. Passionate about web and cybersecurity.</span></p></article>
@@ -123,7 +123,7 @@ body.leaving::after{content:"";position:fixed;inset:0;z-index:999;background:#07
       [18, 40, 64, 88, 110].forEach(y => { g.beginPath(); g.setLineDash([10, 8]); g.moveTo(0, y); g.lineTo(4096, y); g.stroke(); });
       g.setLineDash([]);
       g.fillStyle = '#d9b24a'; g.font = '64px Anton, Impact, sans-serif'; g.textBaseline = 'middle';
-      const name = 'MOHAMED-ALI HAMED', w = g.measureText(name).width;
+      const name = 'HAMED MOHAMED-ALI', w = g.measureText(name).width;
       if (mirror) { g.save(); g.translate(60 + w, 0); g.scale(-1, 1); g.fillText(name, 0, 66); g.restore(); }
       else g.fillText(name, 60, 66);
       const club = 'TKD IDA', cw = g.measureText(club).width;
