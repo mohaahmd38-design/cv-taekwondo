@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV 3D Hamed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion : aperçu 3D spectaculaire du CV taekwondo, texte toujours lisible
+   IDEA   la nuit au dojang : une ceinture noire brodée d'or se déroule en spirale au-dessus du tapis
+   PICTURE la ceinture 3D en plein écran, la caméra la suit au défilement, les sections s'accrochent le long
+   COLOUR nuit #07070a, ceinture noire, broderie or, tapis rouge et bleu
+   TYPE   Anton + Archivo
+   LAYOUT scène plein écran fixe, cartes HTML projetées sur la spirale, barre de progression en haut */
+:root{color-scheme:dark;--gold:#d9b24a;--red:#d7262f;--blue:#1a4fb5}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#07070a;color:#f2f2f4;font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block}
+#spacer{height:900vh}
+.top{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:16px;padding:14px max(4vw,16px);background:linear-gradient(#07070ae6,#07070a00)}
+.top b{font:400 20px Anton,Impact,sans-serif;letter-spacing:.04em;white-space:nowrap}
+.top b span{color:var(--gold)}
+.bar{flex:1;height:4px;border-radius:2px;background:#ffffff1f;overflow:hidden;max-width:420px;margin-left:auto}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.view{display:inline-flex;gap:2px;padding:3px;border-radius:999px;border:1px solid #ffffff30;background:#ffffff0d;text-decoration:none;flex:none}
+.view span{display:grid;place-items:center;min-width:52px;min-height:34px;padding:0 10px;border-radius:999px;font:800 13px Archivo,system-ui,sans-serif;color:#ffffffa6;transition:background .2s,color .2s}
+.view span.on{background:#fff;color:#111}
+.view:hover span:not(.on),.view:focus-visible span:not(.on){color:#fff;background:#ffffff1a}
+.view:focus-visible{outline:2px solid #d9b24a;outline-offset:2px}
+@keyframes leave{from{opacity:0}to{opacity:1}}
+body.leaving::after{content:"";position:fixed;inset:0;z-index:999;background:#07070a;animation:leave .4s ease-in forwards}
+@media (max-width:520px){.view span.on{display:none}}
+.hint{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:5;font-weight:700;color:#ffffffb3;font-size:15px;transition:opacity .4s;text-align:center}
+.hint span{display:block;font:400 clamp(40px,7vw,84px)/1 Anton,Impact,sans-serif;color:#fff;letter-spacing:.01em;margin-bottom:8px}
+.hint em{font-style:normal;color:var(--gold)}
+.cards{position:fixed;inset:0;z-index:4;pointer-events:none}
+.c3{position:absolute;left:0;top:0;width:min(360px,80vw);background:#0d0d11eb;border:1px solid #ffffff26;border-top:3px solid var(--gold);border-radius:12px;padding:18px 20px;opacity:0;will-change:transform,opacity;box-shadow:0 18px 40px #000a}
+.c3 .n{color:var(--red);font-weight:800;font-size:14px}
+.c3 h2{margin:2px 0 8px;font:400 28px/1.05 Anton,Impact,sans-serif;letter-spacing:.01em}
+.c3 p,.c3 li{font-size:14.5px;color:#d5d5dc;margin:0}
+.c3 ul{margin:0;padding-left:16px}
+.c3 li{margin:3px 0}
+.c3 strong{color:#fff}
+.c3 .k{color:var(--gold);font-weight:800}
+.end{position:fixed;inset:auto 0 0 0;z-index:5;display:flex;justify-content:center;padding:0 16px 26px;opacity:0;transition:opacity .5s;pointer-events:none}
+.end.on{opacity:1;pointer-events:auto}
+.end div{background:#0d0d11f0;border:1px solid #ffffff2e;border-radius:12px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:8px 22px;font-weight:700}
+.end span{color:var(--gold)}
+.fallback{position:fixed;inset:0;display:none;place-items:center;text-align:center;padding:24px;z-index:9}
+.nogl .fallback{display:grid}
+.nogl #scene,.nogl .cards,.nogl .hint{display:none}
+@media (max-width:600px){.c3{padding:14px 16px}.c3 h2{font-size:24px}.top b{font-size:16px}}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="top">
+  <b>MOHAMED-ALI <span>HAMED</span></b>
+  <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+  <a class="view" href="https://mohaahmd38-design.github.io/cv-taekwondo/" aria-label="Revenir à la version normale"><span>Normal</span><span class="on">3D</span></a>
+</div>
+
+<div class="hint" id="hint"><span>Mohamed-Ali HAMED</span>Étudiant en BTS SIO · <em>faites défiler</em> : la ceinture se déroule</div>
+
+<div class="cards" id="cards">
+  <article class="c3"><div class="n">하나 · Hana</div><h2>Profil</h2><p>Étudiant en 1re année de BTS SIO, je recherche un stage en informatique (support, réseaux ou développement) du <strong>31 mai au 2 juillet 2027</strong>. Passionné de web et de cybersécurité.</p></article>
+  <article class="c3"><div class="n">둘 · Dul</div><h2>Palmarès</h2><ul><li><span class="k">2024</span> Vice-champion de France juniors</li><li><span class="k">2025</span> Bronze aux championnats de France</li><li><span class="k">2023</span> Champion de région AURA</li><li><span class="k">2024</span> 3e Coupe de l'Ambassadeur de Corée</li><li><span class="k">2025</span> Dutch Open et Belgian Open</li></ul></article>
+  <article class="c3"><div class="n">셋 · Set</div><h2>Formation</h2><ul><li><strong>BTS SIO</strong>, lycée Ella Fitzgerald (2026 – aujourd'hui)</li><li><strong>Bac général</strong> NSI et Mathématiques, lycée Philibert Delorme (2026)</li><li>Diplôme d'instructeur fédéral de taekwondo (en cours)</li></ul></article>
+  <article class="c3"><div class="n">넷 · Net</div><h2>Expérience</h2><ul><li><strong>Entraîneur assistant</strong> de taekwondo, TKD IDA</li><li><strong>Vendeur indépendant</strong> sur Vinted</li></ul></article>
+  <article class="c3"><div class="n">다섯 · Daseot</div><h2>Projets</h2><ul><li><strong>Eternity Optique</strong> : site, design et film promo</li><li><strong>Exposé OWASP</strong> en page HTML/CSS</li><li><strong>CV web animés</strong>, dont celui-ci</li></ul></article>
+  <article class="c3"><div class="n">여섯 · Yeoseot</div><h2>Compétences</h2><p>HTML5, CSS3, Git et GitHub, Netlify · VM Windows et Linux · OWASP Top 10 · scripts d'automatisation, montage vidéo · français natif, anglais B2</p></article>
+</div>
+
+<div class="end" id="end"><div><span>Contact</span>06 89 16 20 49 · mohaahmd38@gmail.com · L'Isle-d'Abeau (38080)</div></div>
+<div id="spacer"></div>
+<div class="fallback"><p>La 3D n'est pas disponible sur cet appareil.<br><a href="https://mohaahmd38-design.github.io/cv-taekwondo/" style="color:#d9b24a">Voir le CV animé</a></p></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canvas = document.getElementById('scene');
+  let renderer = null;
+  try {
+    if (!window.THREE) throw new Error('no three');
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  } catch (e) { root.classList.add('nogl'); }
+
+  if (renderer) {
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x07070a);
+    scene.fog = new THREE.Fog(0x07070a, 14, 42);
+    const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 120);
+
+    scene.add(new THREE.HemisphereLight(0xfff3dd, 0x10131c, 0.75));
+    const key = new THREE.DirectionalLight(0xffffff, 0.9); key.position.set(8, 14, 6); scene.add(key);
+    const rim = new THREE.PointLight(0xd9b24a, 0.9, 30); scene.add(rim);
+
+    // helix path of the belt
+    const R = 5, TOP = 9, DROP = 1.15, A_MAX = Math.PI * 2 * 3.1;
+    const P = a => new THREE.Vector3(R * Math.cos(a), TOP - DROP * a, R * Math.sin(a));
+    const Y_MIN = TOP - DROP * A_MAX;
+
+    // belt textures : black cloth, stitching, gold embroidery at the start
+    // the name is drawn mirrored on the outer face so it reads left to right from outside, and normally on the inner face
+    const beltTex = mirror => {
+      const tc = document.createElement('canvas'); tc.width = 4096; tc.height = 128;
+      const g = tc.getContext('2d');
+      g.fillStyle = '#0c0c0e'; g.fillRect(0, 0, 4096, 128);
+      g.strokeStyle = 'rgba(255,255,255,.09)'; g.lineWidth = 2;
+      [18, 40, 64, 88, 110].forEach(y => { g.beginPath(); g.setLineDash([10, 8]); g.moveTo(0, y); g.lineTo(4096, y); g.stroke(); });
+      g.setLineDash([]);
+      g.fillStyle = '#d9b24a'; g.font = '64px Anton, Impact, sans-serif'; g.textBaseline = 'middle';
+      const name = 'MOHAMED-ALI HAMED', w = g.measureText(name).width;
+      if (mirror) { g.save(); g.translate(60 + w, 0); g.scale(-1, 1); g.fillText(name, 0, 66); g.restore(); }
+      else g.fillText(name, 60, 66);
+      const club = 'TKD IDA', cw = g.measureText(club).width;
+      if (mirror) { g.save(); g.translate(4096 - 60, 0); g.scale(-1, 1); g.fillText(club, 0, 66); g.restore(); }
+      else g.fillText(club, 4096 - 60 - cw, 66);
+      const t = new THREE.CanvasTexture(tc); t.anisotropy = 4; return t;
+    };
+    const texOut = beltTex(true), texIn = beltTex(false);
+
+    // ribbon geometry along the helix
+    const SEG = 900, W = 0.95;
+    const pos = new Float32Array((SEG + 1) * 2 * 3), uv = new Float32Array((SEG + 1) * 2 * 2), nor = new Float32Array((SEG + 1) * 2 * 3);
+    for (let i = 0; i <= SEG; i++) {
+      const a = (i / SEG) * A_MAX, p = P(a), n = new THREE.Vector3(Math.cos(a), 0, Math.sin(a));
+      const tilt = 0.18 * Math.sin(a * 2.3);
+      for (let s = 0; s < 2; s++) {
+        const k = (i * 2 + s), dy = (s ? 1 : -1) * W / 2;
+        pos[k * 3] = p.x + n.x * dy * tilt; pos[k * 3 + 1] = p.y + dy; pos[k * 3 + 2] = p.z + n.z * dy * tilt;
+        nor[k * 3] = n.x; nor[k * 3 + 1] = 0; nor[k * 3 + 2] = n.z;
+        uv[k * 2] = i / SEG; uv[k * 2 + 1] = s;
+      }
+    }
+    const idx = [];
+    for (let i = 0; i < SEG; i++) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+    geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    geo.setIndex(idx);
+    const beltOut = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: texOut, roughness: 0.78, metalness: 0.05, side: THREE.FrontSide }));
+    const beltIn = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: texIn, roughness: 0.78, metalness: 0.05, side: THREE.BackSide }));
+    scene.add(beltOut, beltIn);
+
+    // rolled part of the belt at the moving end
+    const roll = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, W, 28), new THREE.MeshStandardMaterial({ color: 0x141418, roughness: 0.7 }));
+    scene.add(roll);
+
+    // knot at the start
+    const knot = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.9, 0.5), new THREE.MeshStandardMaterial({ color: 0x111114, roughness: 0.7 }));
+    knot.position.copy(P(0)).add(new THREE.Vector3(0.25, 0, 0)); knot.rotation.y = Math.PI / 2; scene.add(knot);
+
+    // tatami floor : red and blue squares
+    const fc = document.createElement('canvas'); fc.width = fc.height = 512;
+    const f = fc.getContext('2d');
+    for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { f.fillStyle = (x + y) % 2 ? '#5a1218' : '#102a60'; f.fillRect(x * 64, y * 64, 64, 64); f.strokeStyle = '#05050a'; f.lineWidth = 3; f.strokeRect(x * 64, y * 64, 64, 64); }
+    const ft = new THREE.CanvasTexture(fc); ft.wrapS = ft.wrapT = THREE.RepeatWrapping; ft.repeat.set(4, 4);
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(64, 64), new THREE.MeshStandardMaterial({ map: ft, roughness: 0.95, color: 0x9a9a9a }));
+    floor.rotation.x = -Math.PI / 2; floor.position.y = Y_MIN - 3.4; scene.add(floor);
+
+    // faint floating Korean letters
+    const glyphs = [...'태권도예의염치인내극기백절불굴'];
+    const sprites = [];
+    glyphs.concat(glyphs).forEach((ch, i) => {
+      const c = document.createElement('canvas'); c.width = c.height = 128;
+      const x = c.getContext('2d'); x.fillStyle = '#ffffff'; x.font = 'bold 92px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(ch, 64, 70);
+      const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, opacity: 0.07, depthWrite: false }));
+      const a = i * 1.7, r = 9 + (i % 5) * 1.6;
+      s.position.set(r * Math.cos(a), TOP + 2 - (i / (glyphs.length * 2)) * (TOP - Y_MIN + 4), r * Math.sin(a));
+      s.scale.setScalar(1.1 + (i % 3) * 0.4);
+      s.userData.base = s.position.y; s.userData.ph = i;
+      scene.add(s); sprites.push(s);
+    });
+
+    // cards anchored along the helix
+    const cards = [...document.querySelectorAll('.c3')];
+    const anchors = cards.map((_, i) => 1.3 + i * ((A_MAX - 2.2) / (cards.length - 1)));
+    const hint = document.getElementById('hint'), prog = document.getElementById('prog'), end = document.getElementById('end');
+
+    let target = 0, cur = reduce ? 0 : 0, mx = 0, my = 0;
+    const readScroll = () => { const max = Math.max(1, root.scrollHeight - innerHeight); target = Math.min(1, Math.max(0, scrollY / max)); };
+    addEventListener('scroll', readScroll, { passive: true });
+    addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
+
+    const resize = () => { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
+    const sizeObs = new ResizeObserver(resize); sizeObs.observe(document.body); resize();
+
+    const v = new THREE.Vector3(), camPos = new THREE.Vector3(), look = new THREE.Vector3();
+    const tick = t => {
+      cur += (target - cur) * (reduce ? 1 : 0.08);
+      const head = 0.25 + cur * (A_MAX - 0.25);
+      geo.setDrawRange(0, Math.max(6, Math.floor((head / A_MAX) * SEG) * 6));
+      const hp = P(head);
+      roll.position.copy(hp); roll.rotation.y = -head;
+      roll.visible = head < A_MAX - 0.05;
+      rim.position.copy(hp).multiplyScalar(1.15).setY(hp.y + 1.5);
+
+      const narrow = camera.aspect < 0.8 ? 1.75 : 1, ca = head - 0.55 + mx * 0.25, cr = (R + 8.5 - Math.min(cur * 2, 1.5)) * narrow;
+      camPos.set(cr * Math.cos(ca), hp.y + 3.2 - my * 1.2, cr * Math.sin(ca));
+      camera.position.lerp(camPos, reduce ? 1 : 0.12);
+      look.set(0, hp.y + 0.2, 0).lerp(hp, 0.55);
+      camera.lookAt(look);
+
+      sprites.forEach(s => { s.position.y = s.userData.base + (reduce ? 0 : Math.sin(t / 1600 + s.userData.ph) * 0.25); });
+
+      const W2 = innerWidth / 2, H2 = innerHeight / 2;
+      cards.forEach((c, i) => {
+        const a = anchors[i];
+        const d = head - a;
+        const op = Math.max(0, Math.min(1, (d + 0.2) / 0.5)) * Math.max(0, Math.min(1, (2.4 - d) / 0.9));
+        v.copy(P(a)).add(new THREE.Vector3(Math.cos(a) * 1.6, 0.9, Math.sin(a) * 1.6)).project(camera);
+        if (v.z > 1 || op <= 0) { c.style.opacity = 0; return; }
+        const x = v.x * W2 + W2, y = -v.y * H2 + H2;
+        const sc = Math.max(0.72, Math.min(1, 1.15 - (camera.position.distanceTo(P(a)) - 8) * 0.04));
+        const cx = Math.max(12, Math.min(innerWidth - c.offsetWidth * sc - 12, x - c.offsetWidth * sc / 2));
+        const cy = Math.max(64, Math.min(innerHeight - c.offsetHeight * sc - 80, y - c.offsetHeight * sc));
+        c.style.transform = 'translate(' + cx + 'px,' + cy + 'px) scale(' + sc + ')';
+        c.style.transformOrigin = '0 0';
+        c.style.opacity = op;
+      });
+      hint.style.opacity = Math.max(0, 1 - cur * 14);
+      prog.style.width = (cur * 100) + '%';
+      end.classList.toggle('on', cur > 0.965);
+      renderer.render(scene, camera);
+      requestAnimationFrame(tick);
+    };
+    readScroll();
+    requestAnimationFrame(tick);
+  }
+}
+
+{
+  const quick = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('a.view').forEach(a => a.addEventListener('click', e => {
+    if (quick || !location.hostname.endsWith('github.io')) return;
+    e.preventDefault();
+    document.body.classList.add('leaving');
+    setTimeout(() => { location.href = a.href; }, 380);
+  }));
+}
+</script>
+</body>
+</html>

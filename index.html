@@ -55,6 +55,14 @@ nav.open .links{display:flex}
 .tools{margin-left:auto}
 }
 @media (max-width:420px){.brand{font-size:16px}.menu b{display:none}}
+.view{display:inline-flex;gap:2px;padding:3px;border-radius:999px;border:1px solid #ffffff30;background:#ffffff0d;text-decoration:none;flex:none}
+.view span{display:grid;place-items:center;min-width:52px;min-height:34px;padding:0 10px;border-radius:999px;font:800 13px Archivo,system-ui,sans-serif;color:#ffffffa6;transition:background .2s,color .2s}
+.view span.on{background:#fff;color:#111}
+.view:hover span:not(.on),.view:focus-visible span:not(.on){color:#fff;background:#ffffff1a}
+.view:focus-visible{outline:2px solid #d9b24a;outline-offset:2px}
+@keyframes leave{from{opacity:0}to{opacity:1}}
+body.leaving::after{content:"";position:fixed;inset:0;z-index:999;background:#07070a;animation:leave .4s ease-in forwards}
+@media (max-width:520px){.view span.on{display:none}}
 .hg{position:fixed;left:0;top:0;z-index:50;pointer-events:none;font-family:"Noto Sans KR",system-ui,sans-serif;font-weight:700;color:var(--ink);opacity:0;will-change:transform,opacity}
 .hg.dk{color:#ffffff}
 .hero{background:#0b0b0c;color:#fff;position:relative;overflow:hidden}
@@ -156,6 +164,7 @@ footer{max-width:1180px;margin:0 auto;padding:16px max(5vw,16px) 28px;color:#a9a
   <a class="brand" href="#top">MOHAMED-ALI <span>HAMED</span></a>
   <div class="links" id="links"><a href="#profil"><span class="fr">Profil</span><span class="en" lang="en">Profile</span></a><a href="#palmares"><span class="fr">Palmarès</span><span class="en" lang="en">Achievements</span></a><a href="#formation"><span class="fr">Formation</span><span class="en" lang="en">Education</span></a><a href="#experience"><span class="fr">Expérience</span><span class="en" lang="en">Experience</span></a><a href="#projets"><span class="fr">Projets</span><span class="en" lang="en">Projects</span></a><a href="#competences"><span class="fr">Compétences</span><span class="en" lang="en">Skills</span></a><a href="#contact">Contact</a></div>
   <div class="tools">
+    <a class="view" href="https://mohaahmd38-design.github.io/cv-taekwondo/3d.html" aria-label="Passer à la version 3D"><span class="on">Normal</span><span>3D</span></a>
     <button class="lang" id="lang" type="button"><span class="l-fr">FR</span><span class="l-en">EN</span></button>
     <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links"><i></i><b>Menu</b></button>
   </div>
@@ -400,6 +409,16 @@ footer{max-width:1180px;margin:0 auto;padding:16px max(5vw,16px) 28px;color:#a9a
       spawn(e.clientX, e.clientY, dark);
     }, { passive: true });
   }
+}
+
+{
+  const quick = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('a.view').forEach(a => a.addEventListener('click', e => {
+    if (quick || !location.hostname.endsWith('github.io')) return;
+    e.preventDefault();
+    document.body.classList.add('leaving');
+    setTimeout(() => { location.href = a.href; }, 380);
+  }));
 }
 </script>
 </body>
