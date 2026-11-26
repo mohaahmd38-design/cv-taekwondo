@@ -32,6 +32,13 @@ html,body{margin:0;background:#07070a;color:#f2f2f4;font:16px/1.5 Archivo,system
 @keyframes leave{from{opacity:0}to{opacity:1}}
 body.leaving::after{content:"";position:fixed;inset:0;z-index:999;background:#07070a;animation:leave .4s ease-in forwards}
 @media (max-width:520px){.view span.on{display:none}}
+.lang{display:inline-flex;gap:2px;padding:3px;border-radius:999px;border:1px solid #ffffff30;background:#ffffff0d;cursor:pointer;flex:none}
+.lang span{display:grid;place-items:center;min-width:38px;min-height:34px;padding:0 8px;border-radius:999px;font:800 13px Archivo,system-ui,sans-serif;color:#ffffff99}
+:root:not([data-lang=en]) .lang .l-fr,:root[data-lang=en] .lang .l-en{background:var(--gold);color:#111}
+.lang:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+:root:not([data-lang=en]) .en{display:none}
+:root[data-lang=en] .fr{display:none}
+@media (max-width:600px){.bar{display:none}.top{gap:8px}.top b{margin-right:auto}}
 .hint{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:5;font-weight:700;color:#ffffffb3;font-size:15px;transition:opacity .4s;text-align:center}
 .hint span{display:block;font:400 clamp(40px,7vw,84px)/1 Anton,Impact,sans-serif;color:#fff;letter-spacing:.01em;margin-bottom:8px}
 .hint em{font-style:normal;color:var(--gold)}
@@ -60,22 +67,23 @@ body.leaving::after{content:"";position:fixed;inset:0;z-index:999;background:#07
   <b>MOHAMED-ALI <span>HAMED</span></b>
   <div class="bar" aria-hidden="true"><i id="prog"></i></div>
   <a class="view" href="https://mohaahmd38-design.github.io/cv-taekwondo/" aria-label="Revenir à la version normale"><span>Normal</span><span class="on">3D</span></a>
+  <button class="lang" id="lang" type="button" aria-label="Changer de langue"><span class="l-fr">FR</span><span class="l-en">EN</span></button>
 </div>
 
-<div class="hint" id="hint"><span>Mohamed-Ali HAMED</span>Étudiant en BTS SIO · <em>faites défiler</em> : la ceinture se déroule</div>
+<div class="hint" id="hint"><span>Mohamed-Ali HAMED</span><span class="fr">Étudiant en BTS SIO · <em>faites défiler</em> : la ceinture se déroule</span><span class="en" lang="en">BTS SIO student · <em>scroll down</em>: the belt unrolls</span></div>
 
 <div class="cards" id="cards">
-  <article class="c3"><div class="n">하나 · Hana</div><h2>Profil</h2><p>Étudiant en 1re année de BTS SIO, je recherche un stage en informatique (support, réseaux ou développement) du <strong>31 mai au 2 juillet 2027</strong>. Passionné de web et de cybersécurité.</p></article>
-  <article class="c3"><div class="n">둘 · Dul</div><h2>Palmarès</h2><ul><li><span class="k">2024</span> Vice-champion de France juniors</li><li><span class="k">2025</span> Bronze aux championnats de France</li><li><span class="k">2023</span> Champion de région AURA</li><li><span class="k">2024</span> 3e Coupe de l'Ambassadeur de Corée</li><li><span class="k">2025</span> Dutch Open et Belgian Open</li></ul></article>
-  <article class="c3"><div class="n">셋 · Set</div><h2>Formation</h2><ul><li><strong>BTS SIO</strong>, lycée Ella Fitzgerald (2026 – aujourd'hui)</li><li><strong>Bac général</strong> NSI et Mathématiques, lycée Philibert Delorme (2026)</li><li>Diplôme d'instructeur fédéral de taekwondo (en cours)</li></ul></article>
-  <article class="c3"><div class="n">넷 · Net</div><h2>Expérience</h2><ul><li><strong>Entraîneur assistant</strong> de taekwondo, TKD IDA</li><li><strong>Vendeur indépendant</strong> sur Vinted</li></ul></article>
-  <article class="c3"><div class="n">다섯 · Daseot</div><h2>Projets</h2><ul><li><strong>Eternity Optique</strong> : site, design et film promo</li><li><strong>Exposé OWASP</strong> en page HTML/CSS</li><li><strong>CV web animés</strong>, dont celui-ci</li></ul></article>
-  <article class="c3"><div class="n">여섯 · Yeoseot</div><h2>Compétences</h2><p>HTML5, CSS3, Git et GitHub, Netlify · VM Windows et Linux · OWASP Top 10 · scripts d'automatisation, montage vidéo · français natif, anglais B2</p></article>
+  <article class="c3"><div class="n">하나 · Hana</div><h2><span class="fr">Profil</span><span class="en" lang="en">Profile</span></h2><p><span class="fr">Étudiant en 1re année de BTS SIO, je recherche un stage en informatique (support, réseaux ou développement) du <strong>31 mai au 2 juillet 2027</strong>. Passionné de web et de cybersécurité.</span><span class="en" lang="en">First-year BTS SIO student (2-year IT degree), I am looking for an IT internship (support, networks or development) from <strong>May 31 to July 2, 2027</strong>. Passionate about web and cybersecurity.</span></p></article>
+  <article class="c3"><div class="n">둘 · Dul</div><h2><span class="fr">Palmarès</span><span class="en" lang="en">Achievements</span></h2><ul><li><span class="k">2024</span> <span class="fr">Vice-champion de France juniors</span><span class="en" lang="en">French junior vice-champion</span></li><li><span class="k">2025</span> <span class="fr">Bronze aux championnats de France</span><span class="en" lang="en">Bronze medal, French championships</span></li><li><span class="k">2023</span> <span class="fr">Champion de région AURA</span><span class="en" lang="en">Auvergne-Rhône-Alpes regional champion</span></li><li><span class="k">2024</span> <span class="fr">3e Coupe de l'Ambassadeur de Corée</span><span class="en" lang="en">3rd, Korean Ambassador's Cup</span></li><li><span class="k">2025</span> <span class="fr">Dutch Open et Belgian Open</span><span class="en" lang="en">Dutch Open and Belgian Open</span></li></ul></article>
+  <article class="c3"><div class="n">셋 · Set</div><h2><span class="fr">Formation</span><span class="en" lang="en">Education</span></h2><ul><li><span class="fr"><strong>BTS SIO</strong>, lycée Ella Fitzgerald (2026 – aujourd'hui)</span><span class="en" lang="en"><strong>BTS SIO</strong> (2-year IT degree), Lycée Ella Fitzgerald (2026 – now)</span></li><li><span class="fr"><strong>Bac général</strong> NSI et Mathématiques, lycée Philibert Delorme (2026)</span><span class="en" lang="en"><strong>French baccalaureate</strong>, Computer science and Mathematics, Lycée Philibert Delorme (2026)</span></li><li><span class="fr">Diplôme d'instructeur fédéral de taekwondo (en cours)</span><span class="en" lang="en">Federal taekwondo instructor diploma (in progress)</span></li></ul></article>
+  <article class="c3"><div class="n">넷 · Net</div><h2><span class="fr">Expérience</span><span class="en" lang="en">Experience</span></h2><ul><li><span class="fr"><strong>Entraîneur assistant</strong> de taekwondo, TKD IDA</span><span class="en" lang="en"><strong>Assistant taekwondo coach</strong>, TKD IDA</span></li><li><span class="fr"><strong>Vendeur indépendant</strong> sur Vinted</span><span class="en" lang="en"><strong>Independent seller</strong> on Vinted</span></li></ul></article>
+  <article class="c3"><div class="n">다섯 · Daseot</div><h2><span class="fr">Projets</span><span class="en" lang="en">Projects</span></h2><ul><li><span class="fr"><strong>Eternity Optique</strong> : site, design et film promo</span><span class="en" lang="en"><strong>Eternity Optique</strong>: website, design and promo film</span></li><li><span class="fr"><strong>Exposé OWASP</strong> en page HTML/CSS</span><span class="en" lang="en"><strong>OWASP presentation</strong> as an HTML/CSS page</span></li><li><span class="fr"><strong>CV web animés</strong>, dont celui-ci</span><span class="en" lang="en"><strong>Animated web CVs</strong>, including this one</span></li></ul></article>
+  <article class="c3"><div class="n">여섯 · Yeoseot</div><h2><span class="fr">Compétences</span><span class="en" lang="en">Skills</span></h2><p><span class="fr">HTML5, CSS3, Git et GitHub, Netlify · VM Windows et Linux · OWASP Top 10 · scripts d'automatisation, montage vidéo · français natif, anglais B2</span><span class="en" lang="en">HTML5, CSS3, Git and GitHub, Netlify · Windows and Linux VMs · OWASP Top 10 · automation scripts, video editing · French native, English B2</span></p></article>
 </div>
 
 <div class="end" id="end"><div><span>Contact</span>06 89 16 20 49 · mohaahmd38@gmail.com · L'Isle-d'Abeau (38080)</div></div>
 <div id="spacer"></div>
-<div class="fallback"><p>La 3D n'est pas disponible sur cet appareil.<br><a href="https://mohaahmd38-design.github.io/cv-taekwondo/" style="color:#d9b24a">Voir le CV animé</a></p></div>
+<div class="fallback"><p><span class="fr">La 3D n'est pas disponible sur cet appareil.</span><span class="en" lang="en">3D is not available on this device.</span><br><a href="https://mohaahmd38-design.github.io/cv-taekwondo/" style="color:#d9b24a"><span class="fr">Voir le CV animé</span><span class="en" lang="en">See the animated CV</span></a></p></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -244,6 +252,16 @@ body.leaving::after{content:"";position:fixed;inset:0;z-index:999;background:#07
     document.body.classList.add('leaving');
     setTimeout(() => { location.href = a.href; }, 380);
   }));
+}
+
+{
+  const root = document.documentElement, btn = document.getElementById('lang');
+  const setLang = l => { root.dataset.lang = l; root.lang = l; document.title = l === 'en' ? '3D CV Hamed' : 'CV 3D Hamed'; try { localStorage.setItem('cv-lang', l); } catch (e) {} };
+  btn.addEventListener('click', () => setLang(root.dataset.lang === 'en' ? 'fr' : 'en'));
+  let saved = 'fr';
+  try { saved = localStorage.getItem('cv-lang') || 'fr'; } catch (e) {}
+  if (location.hash === '#en') saved = 'en';
+  setLang(saved);
 }
 </script>
 </body>
