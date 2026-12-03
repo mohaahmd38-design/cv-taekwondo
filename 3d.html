@@ -74,7 +74,7 @@ body.leaving::after{content:"";position:fixed;inset:0;z-index:999;background:#07
 
 <div class="cards" id="cards">
   <article class="c3"><div class="n">하나 · Hana</div><h2><span class="fr">Profil</span><span class="en" lang="en">Profile</span></h2><p><span class="fr">Étudiant en 1re année de BTS SIO, je recherche un stage en informatique (support, réseaux ou développement) du <strong>31 mai au 2 juillet 2027</strong>. Passionné de web et de cybersécurité.</span><span class="en" lang="en">First-year BTS SIO student (2-year IT degree), I am looking for an IT internship (support, networks or development) from <strong>May 31 to July 2, 2027</strong>. Passionate about web and cybersecurity.</span></p></article>
-  <article class="c3"><div class="n">둘 · Dul</div><h2><span class="fr">Palmarès</span><span class="en" lang="en">Achievements</span></h2><ul><li><span class="k">2024</span> <span class="fr">Vice-champion de France juniors</span><span class="en" lang="en">French junior vice-champion</span></li><li><span class="k">2025</span> <span class="fr">Champion de région senior, Annecy</span><span class="en" lang="en">Regional senior champion, Annecy</span></li><li><span class="k">2025</span> <span class="fr">Bronze aux championnats de France</span><span class="en" lang="en">Bronze medal, French championships</span></li><li><span class="k">2023</span> <span class="fr">Champion de région AURA</span><span class="en" lang="en">Auvergne-Rhône-Alpes regional champion</span></li><li><span class="k">2024</span> <span class="fr">3e Coupe de l'Ambassadeur de Corée</span><span class="en" lang="en">3rd, Korean Ambassador's Cup</span></li><li><span class="k">2025</span> <span class="fr">Dutch Open et Belgian Open</span><span class="en" lang="en">Dutch Open and Belgian Open</span></li></ul></article>
+  <article class="c3"><div class="n">둘 · Dul</div><h2><span class="fr">Palmarès</span><span class="en" lang="en">Achievements</span></h2><ul><li><span class="k">2025</span> <span class="fr">Champion de région senior, Annecy</span><span class="en" lang="en">Regional senior champion, Annecy</span></li><li><span class="k">2025</span> <span class="fr">Bronze aux championnats de France</span><span class="en" lang="en">Bronze medal, French championships</span></li><li><span class="k">2025</span> <span class="fr">Dutch Open et Belgian Open</span><span class="en" lang="en">Dutch Open and Belgian Open</span></li><li><span class="k">2024</span> <span class="fr">3e Coupe de l'Ambassadeur de Corée</span><span class="en" lang="en">3rd, Korean Ambassador's Cup</span></li><li><span class="k">2024</span> <span class="fr">Vice-champion de France juniors</span><span class="en" lang="en">French junior vice-champion</span></li><li><span class="k">2023</span> <span class="fr">Champion de région AURA</span><span class="en" lang="en">Auvergne-Rhône-Alpes regional champion</span></li></ul></article>
   <article class="c3"><div class="n">셋 · Set</div><h2><span class="fr">Formation</span><span class="en" lang="en">Education</span></h2><ul><li><span class="fr"><strong>BTS SIO</strong>, lycée Ella Fitzgerald (2026 – aujourd'hui)</span><span class="en" lang="en"><strong>BTS SIO</strong> (2-year IT degree), Lycée Ella Fitzgerald (2026 – now)</span></li><li><span class="fr"><strong>Bac général</strong> NSI et Mathématiques, lycée Philibert Delorme (2026)</span><span class="en" lang="en"><strong>French baccalaureate</strong>, Computer science and Mathematics, Lycée Philibert Delorme (2026)</span></li><li><span class="fr">Diplôme d'instructeur fédéral de taekwondo (en cours)</span><span class="en" lang="en">Federal taekwondo instructor diploma (in progress)</span></li></ul></article>
   <article class="c3"><div class="n">넷 · Net</div><h2><span class="fr">Expérience</span><span class="en" lang="en">Experience</span></h2><ul><li><span class="fr"><strong>Entraîneur assistant</strong> de taekwondo, TKD IDA</span><span class="en" lang="en"><strong>Assistant taekwondo coach</strong>, TKD IDA</span></li><li><span class="fr"><strong>Vendeur indépendant</strong> sur Vinted</span><span class="en" lang="en"><strong>Independent seller</strong> on Vinted</span></li></ul></article>
   <article class="c3"><div class="n">다섯 · Daseot</div><h2><span class="fr">Projets</span><span class="en" lang="en">Projects</span></h2><ul><li><span class="fr"><strong>Eternity Optique</strong> : site, design et film promo</span><span class="en" lang="en"><strong>Eternity Optique</strong>: website, design and promo film</span></li><li><span class="fr"><strong>Exposé OWASP</strong> en page HTML/CSS</span><span class="en" lang="en"><strong>OWASP presentation</strong> as an HTML/CSS page</span></li><li><span class="fr"><strong>CV web animés</strong>, dont celui-ci</span><span class="en" lang="en"><strong>Animated web CVs</strong>, including this one</span></li></ul></article>
@@ -101,16 +101,16 @@ body.leaving::after{content:"";position:fixed;inset:0;z-index:999;background:#07
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 0.8;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x07070a);
-    scene.fog = new THREE.Fog(0x07070a, 22, 60);
+    scene.fog = new THREE.Fog(0x0b0b0e, 30, 70);
     const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 120);
 
     scene.add(new THREE.HemisphereLight(0xdfe6ff, 0x0a0b10, 0.45));
-    const key = new THREE.DirectionalLight(0xfff4e6, 1.7); key.position.set(9, 18, 7);
+    const key = new THREE.DirectionalLight(0xfff4e6, 1.0); key.position.set(9, 18, 7);
     key.castShadow = true; key.shadow.mapSize.set(2048, 2048);
     Object.assign(key.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 60 });
     key.shadow.bias = -0.0005; scene.add(key);
@@ -118,8 +118,9 @@ body.leaving::after{content:"";position:fixed;inset:0;z-index:999;background:#07
     const rim = new THREE.PointLight(0xd9b24a, 1.1, 22); scene.add(rim);
 
     // helix path of the belt
-    const R = 5, TOP = 9, DROP = 1.15, A_MAX = Math.PI * 2 * 3.1;
-    const P = a => new THREE.Vector3(R * Math.cos(a), TOP - DROP * a, R * Math.sin(a));
+    const R = 5, TOP = 3.9, DROP = 0.22, A_MAX = Math.PI * 2 * 3.1;
+    const RA = a => 2.2 + 0.47 * a; // the belt opens out as it unrolls, so the turns already laid never hide the new one
+    const P = a => new THREE.Vector3(RA(a) * Math.cos(a), TOP - DROP * a, RA(a) * Math.sin(a));
     const Y_MIN = TOP - DROP * A_MAX;
 
     // woven cotton tile, like a real black belt
@@ -187,69 +188,88 @@ body.leaving::after{content:"";position:fixed;inset:0;z-index:999;background:#07
     const roll = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, W, 48), [new THREE.MeshStandardMaterial({ map: sideT, roughness: 0.92 }), capM, capM]);
     roll.castShadow = true; scene.add(roll);
 
-    // tatami floor : red and blue squares
-    const fc = document.createElement('canvas'); fc.width = fc.height = 512;
-    const f = fc.getContext('2d');
-    for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { f.fillStyle = (x + y) % 2 ? '#5a1218' : '#102a60'; f.fillRect(x * 64, y * 64, 64, 64); f.strokeStyle = '#05050a'; f.lineWidth = 3; f.strokeRect(x * 64, y * 64, 64, 64); }
-    const ft = new THREE.CanvasTexture(fc); ft.wrapS = ft.wrapT = THREE.RepeatWrapping; ft.encoding = THREE.sRGBEncoding; ft.repeat.set(4, 4);
-    const floor = new THREE.Mesh(new THREE.PlaneGeometry(64, 64), new THREE.MeshStandardMaterial({ map: ft, roughness: 0.95, color: 0x383838 }));
-    floor.rotation.x = -Math.PI / 2; floor.position.y = Y_MIN - 3.4; floor.receiveShadow = true; scene.add(floor);
-
-    // dojang around the belt : wooden walls, a hanging banner, a pool of light and floating dust
-    const wc = document.createElement('canvas'); wc.width = 1024; wc.height = 256;
-    { const g = wc.getContext('2d');
-      for (let x = 0; x < 1024; x += 32) { const l = 14 + ((x * 7919) % 9); g.fillStyle = `hsl(28,32%,${l}%)`; g.fillRect(x, 0, 32, 256); g.fillStyle = 'rgba(0,0,0,.45)'; g.fillRect(x + 30, 0, 2, 256);
-        for (let k = 0; k < 6; k++) { g.strokeStyle = 'rgba(255,220,170,.05)'; g.beginPath(); g.moveTo(x + 4 + k * 4, 0); g.bezierCurveTo(x + 8 + k * 4, 90, x + k * 4, 170, x + 6 + k * 4, 256); g.stroke(); } } }
-    const wt = new THREE.CanvasTexture(wc); wt.wrapS = THREE.RepeatWrapping; wt.repeat.set(6, 1); wt.encoding = THREE.sRGBEncoding;
-    const WALL_R = 24, WALL_H = TOP - Y_MIN + 16;
-    const wall = new THREE.Mesh(new THREE.CylinderGeometry(WALL_R, WALL_R, WALL_H, 96, 1, true), new THREE.MeshStandardMaterial({ map: wt, roughness: 0.85, side: THREE.BackSide }));
-    wall.position.y = Y_MIN - 3.4 + WALL_H / 2; wall.receiveShadow = true; scene.add(wall);
-    // red wall band at waist height, like a dojang
-    const band = new THREE.Mesh(new THREE.CylinderGeometry(WALL_R - 0.05, WALL_R - 0.05, 1.2, 96, 1, true), new THREE.MeshStandardMaterial({ color: 0x5c1015, roughness: 0.8, side: THREE.BackSide }));
-    band.position.y = Y_MIN - 3.4 + 2.2; scene.add(band);
-    // banners
-    const banner = (txt, sub, ang, y) => {
+    // ---- a real dojo room : puzzle mats, plaster walls with wooden wainscot, mirror, windows, ceiling lights, bags
+    const FL = Y_MIN - 0.9, CEIL = FL + 6.2, HS = 18;
+    const tex = (c, rx, ry, srgb = true) => { const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); if (srgb) t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; return t; };
+    const cv = (w, h, fn) => { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h); return c; };
+    const grain = (g, w, h, n, a) => { for (let i = 0; i < n; i++) { g.fillStyle = `rgba(${Math.random() < .5 ? '0,0,0' : '255,255,255'},${Math.random() * a})`; g.fillRect(Math.random() * w, Math.random() * h, 1.5, 1.5); } };
+    // EVA puzzle mats, 1 m tiles
+    const matC = cv(512, 512, (g, w) => {
+      const cols = ['#173373', '#7a1820'];
+      for (let y = 0; y < 2; y++) for (let x = 0; x < 2; x++) { g.fillStyle = cols[(x + y) % 2]; g.fillRect(x * 256, y * 256, 256, 256); }
+      grain(g, w, w, 9000, .06);
+      g.strokeStyle = 'rgba(0,0,0,.55)'; g.lineWidth = 3;
+      for (let k = 0; k <= 2; k++) { g.beginPath(); for (let t = 0; t <= 512; t += 4) { const o = Math.sin(t / 256 * Math.PI * 8) > .7 ? 6 : 0; g.lineTo(k * 256 + o, t); } g.stroke(); g.beginPath(); for (let t = 0; t <= 512; t += 4) { const o = Math.sin(t / 256 * Math.PI * 8) > .7 ? 6 : 0; g.lineTo(t, k * 256 + o); } g.stroke(); }
+    });
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(HS * 2, HS * 2), new THREE.MeshStandardMaterial({ map: tex(matC, HS, HS), roughness: 0.96, color: 0x7c7c7c }));
+    floor.rotation.x = -Math.PI / 2; floor.position.y = FL; floor.receiveShadow = true; scene.add(floor);
+    // walls : plaster above, wooden wainscot below
+    const wallC = cv(1024, 512, (g, w, h) => {
+      g.fillStyle = '#b9b0a0'; g.fillRect(0, 0, w, h); grain(g, w, h, 30000, .05);
+      const wh = h * 1.2 / 6.2; g.fillStyle = '#5b3a22'; g.fillRect(0, h - wh, w, wh);
+      for (let x = 0; x < w; x += 24) { g.fillStyle = `rgba(0,0,0,${.12 + (x * 31 % 7) / 60})`; g.fillRect(x, h - wh, 2, wh); }
+      grain(g, w, wh, 6000, .08);
+      g.fillStyle = '#3d2615'; g.fillRect(0, h - wh - 10, w, 10);
+    });
+    const wallM = new THREE.MeshStandardMaterial({ map: tex(wallC, 3, 1), roughness: 0.9 });
+    const walls = [[0, -HS, 0], [HS, 0, -Math.PI / 2], [0, HS, Math.PI], [-HS, 0, Math.PI / 2]];
+    walls.forEach(([x, z, ry]) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(HS * 2, 6.2), wallM); m.position.set(x, FL + 3.1, z); m.rotation.y = ry; m.receiveShadow = true; scene.add(m); });
+    // ceiling with light panels
+    const ceil = new THREE.Mesh(new THREE.PlaneGeometry(HS * 2, HS * 2), new THREE.MeshStandardMaterial({ color: 0x2a2a2e, roughness: 1 }));
+    ceil.rotation.x = Math.PI / 2; ceil.position.y = CEIL; scene.add(ceil);
+    const panelM = new THREE.MeshBasicMaterial({ color: 0xfff6e8 });
+    for (let ix = -1; ix <= 1; ix++) for (let iz = -1; iz <= 1; iz += 2) { if (false) continue; const p = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 0.9), panelM); p.rotation.x = Math.PI / 2; p.position.set(ix * 9, CEIL - 0.02, iz * 7); scene.add(p);
+      const l = new THREE.PointLight(0xfff1dc, 0.22, 20, 1.6); l.position.set(ix * 9, CEIL - 0.6, iz * 7); scene.add(l); }
+    key.position.set(6, CEIL - 0.5, 4); key.target.position.set(0, FL, 0); scene.add(key.target);
+    // mirror wall (east)
+    const mirror = new THREE.Mesh(new THREE.PlaneGeometry(22, 2.6), new THREE.MeshStandardMaterial({ color: 0x9aa3ad, metalness: 1, roughness: 0.08 }));
+    mirror.position.set(HS - 0.03, FL + 1.3 + 1.4, 0); mirror.rotation.y = -Math.PI / 2; scene.add(mirror);
+    const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 22, 12), new THREE.MeshStandardMaterial({ color: 0x8a6a45, roughness: 0.5 }));
+    rail.rotation.x = Math.PI / 2; rail.position.set(HS - 0.35, FL + 1.1, 0); scene.add(rail);
+    // windows (south), evening light
+    const winC = cv(256, 256, (g) => { const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#2b3f63'); gr.addColorStop(1, '#a4704a'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); g.fillStyle = '#1a1410'; g.fillRect(124, 0, 8, 256); g.fillRect(0, 124, 256, 8); g.lineWidth = 16; g.strokeStyle = '#1a1410'; g.strokeRect(0, 0, 256, 256); });
+    const winM = new THREE.MeshBasicMaterial({ map: tex(winC, 1, 1) });
+    [-8, 0, 8].forEach(x => { const m = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 2.6), winM); m.position.set(x, FL + 3.4, HS - 0.03); m.rotation.y = Math.PI; scene.add(m); });
+    // banners on the walls
+    const banner = (txt, sub, x, y, z, ry) => {
       const c = document.createElement('canvas'); c.width = 512; c.height = 1280; const g = c.getContext('2d');
       const gr = g.createLinearGradient(0, 0, 512, 0); gr.addColorStop(0, '#5a0f14'); gr.addColorStop(.5, '#7a1820'); gr.addColorStop(1, '#5a0f14');
-      g.fillStyle = gr; g.fillRect(0, 0, 512, 1280);
+      g.fillStyle = gr; g.fillRect(0, 0, 512, 1280); grain(g, 512, 1280, 8000, .06);
       g.strokeStyle = '#d9b24a'; g.lineWidth = 10; g.strokeRect(26, 26, 460, 1228);
-      g.fillStyle = '#e8c766'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = 'bold 250px "Noto Sans CJK KR","Noto Sans KR",sans-serif';
+      g.fillStyle = '#e8c766'; g.textAlign = 'center'; g.textBaseline = 'middle';
       const n = [...txt].length, fs = n > 3 ? 210 : 250, step = n > 3 ? 235 : 300;
       g.font = `bold ${fs}px "Noto Sans CJK KR","Noto Sans KR",sans-serif`;
       [...txt].forEach((ch, i) => g.fillText(ch, 256, 220 + i * step));
       g.font = '54px Anton, Impact, sans-serif'; g.fillText(sub, 256, 1170);
       const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding;
-      const m = new THREE.Mesh(new THREE.PlaneGeometry(4, 10), new THREE.MeshStandardMaterial({ map: t, roughness: 0.9, side: THREE.DoubleSide }));
-      const r = WALL_R - 0.4; m.position.set(r * Math.cos(ang), y, r * Math.sin(ang)); m.lookAt(0, y, 0); scene.add(m);
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 3.75), new THREE.MeshStandardMaterial({ map: t, roughness: 0.9 }));
+      m.position.set(x, y, z); m.rotation.y = ry; scene.add(m);
+      const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.8, 8), new THREE.MeshStandardMaterial({ color: 0x3d2615 })); rod.rotation.z = Math.PI / 2; rod.position.set(x, y + 1.9, z); rod.rotation.y = ry; scene.add(rod);
     };
-    banner('태권도', 'TAEKWONDO', -0.9, TOP - 3);
-    banner('예의', 'COURTOISIE', -0.9 + 0.75, TOP - 8);
-    banner('인내', 'PERSÉVÉRANCE', -0.9 - 0.75, TOP - 8);
-    banner('극기', 'MAÎTRISE', 2.4, TOP - 14);
-    banner('백절불굴', 'INDOMPTABLE', 3.6, TOP - 20);
-    // pool of light
-    const spot = new THREE.SpotLight(0xfff0d8, 0.9, 70, 0.55, 0.6, 1.2); spot.position.set(0, TOP + 16, 0); spot.target.position.set(0, Y_MIN - 3.4, 0);
-    scene.add(spot, spot.target);
-    // dust
-    const DN = 600, dp = new Float32Array(DN * 3);
-    for (let i = 0; i < DN; i++) { const a = Math.random() * 6.283, r = Math.random() * 14; dp.set([r * Math.cos(a), Y_MIN - 3 + Math.random() * (TOP - Y_MIN + 10), r * Math.sin(a)], i * 3); }
-    const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.BufferAttribute(dp, 3));
-    const dust = new THREE.Points(dg, new THREE.PointsMaterial({ color: 0xfff1d0, size: 0.06, transparent: true, opacity: 0.45, depthWrite: false }));
-    scene.add(dust);
-
-    // faint floating Korean letters
-    const glyphs = [...'태권도예의염치인내극기백절불굴'];
-    const sprites = [];
-    glyphs.concat(glyphs).forEach((ch, i) => {
-      const c = document.createElement('canvas'); c.width = c.height = 128;
-      const x = c.getContext('2d'); x.fillStyle = '#ffffff'; x.font = 'bold 92px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(ch, 64, 70);
-      const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, opacity: 0.07, depthWrite: false }));
-      const a = i * 1.7, r = 9 + (i % 5) * 1.6;
-      s.position.set(r * Math.cos(a), TOP + 2 - (i / (glyphs.length * 2)) * (TOP - Y_MIN + 4), r * Math.sin(a));
-      s.scale.setScalar(1.1 + (i % 3) * 0.4);
-      s.userData.base = s.position.y; s.userData.ph = i;
-      scene.add(s); sprites.push(s);
+    const BY = FL + 3.6;
+    banner('예의', 'COURTOISIE', -6, BY, -HS + 0.05, 0);
+    banner('태권도', 'TAEKWONDO', 0, BY, -HS + 0.05, 0);
+    banner('인내', 'PERSÉVÉRANCE', 6, BY, -HS + 0.05, 0);
+    banner('극기', 'MAÎTRISE', -HS + 0.05, BY, -7, Math.PI / 2);
+    banner('백절불굴', 'INDOMPTABLE', -HS + 0.05, BY, 7, Math.PI / 2);
+    // punching bags along the west wall
+    const bagM = new THREE.MeshStandardMaterial({ color: 0x7e1820, roughness: 0.55 }), capM2 = new THREE.MeshStandardMaterial({ color: 0x111114, roughness: 0.6 }), chainM = new THREE.MeshStandardMaterial({ color: 0x777777, metalness: 0.8, roughness: 0.4 });
+    [-3, 0, 3].forEach(z => {
+      const x = -HS + 1.6, h = 1.7, yb = FL + 1.1;
+      const bag = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, h, 32), bagM); bag.position.set(x, yb + h / 2, z); bag.castShadow = true; scene.add(bag);
+      [yb, yb + h].forEach(y => { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.39, 0.39, 0.12, 32), capM2); c.position.set(x, y, z); scene.add(c); });
+      const ch = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, CEIL - (yb + h), 6), chainM); ch.position.set(x, (CEIL + yb + h) / 2, z); scene.add(ch);
     });
+    // kick shields leaning on the north wall, bench under the windows
+    [[-10, 0x8f1d26], [-9.2, 0x1d3f8a], [-8.4, 0x8f1d26]].forEach(([x, c]) => { const k = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.95, 0.18), new THREE.MeshStandardMaterial({ color: c, roughness: 0.6 })); k.position.set(x, FL + 0.48, -HS + 0.35); k.rotation.x = -0.18; k.castShadow = true; scene.add(k); });
+    const bench = new THREE.Mesh(new THREE.BoxGeometry(8, 0.45, 0.6), new THREE.MeshStandardMaterial({ color: 0x6a4428, roughness: 0.7 })); bench.position.set(0, FL + 0.23, HS - 0.6); bench.castShadow = true; scene.add(bench);
+    // floating dust in the light
+    const DN = 500, dp = new Float32Array(DN * 3);
+    for (let i = 0; i < DN; i++) dp.set([(Math.random() - .5) * 22, FL + Math.random() * 6, (Math.random() - .5) * 22], i * 3);
+    const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.BufferAttribute(dp, 3));
+    const dust = new THREE.Points(dg, new THREE.PointsMaterial({ color: 0xfff1d0, size: 0.035, transparent: true, opacity: 0.4, depthWrite: false }));
+    scene.add(dust);
+    const sprites = [];
 
     // cards anchored along the helix
     const cards = [...document.querySelectorAll('.c3')];
@@ -275,13 +295,14 @@ body.leaving::after{content:"";position:fixed;inset:0;z-index:999;background:#07
       roll.visible = head < A_MAX - 0.05;
       rim.position.copy(hp).multiplyScalar(1.15).setY(hp.y + 1.5);
 
-      const narrow = camera.aspect < 0.8 ? 1.75 : 1, ca = head - 0.55 + mx * 0.25, cr = (R + 8.5 - Math.min(cur * 2, 1.5)) * narrow;
-      camPos.set(cr * Math.cos(ca), hp.y + 3.2 - my * 1.2, cr * Math.sin(ca));
+      const narrow = camera.aspect < 0.8 ? 1.4 : 1, ca = head - 0.55 + mx * 0.25, cr = Math.min(HS - 1.2, RA(head) + 3.6 * narrow);
+      if (camera.fov !== (narrow > 1 ? 68 : 52)) { camera.fov = narrow > 1 ? 68 : 52; camera.updateProjectionMatrix(); }
+      camPos.set(cr * Math.cos(ca), Math.min(CEIL - 0.8, hp.y + 2.1 - my * 0.6), cr * Math.sin(ca));
       const intro = 1 - Math.min(1, cur / 0.07);
-      if (intro > 0) { const wide = new THREE.Vector3(Math.cos(0.6) * 17 * narrow, TOP + 3.5, Math.sin(0.6) * 17 * narrow); camPos.lerp(wide, intro * intro); }
+      if (intro > 0) { const wide = new THREE.Vector3(8.5, CEIL - 1.3, 8); camPos.lerp(wide, intro * intro); }
       camera.position.lerp(camPos, reduce ? 1 : 0.12);
       look.set(0, hp.y + 0.2, 0).lerp(hp, 0.55);
-      if (intro > 0) look.lerp(new THREE.Vector3(0, (TOP + Y_MIN) / 2 + 1, 0), intro * intro);
+      if (intro > 0) look.lerp(new THREE.Vector3(0, TOP - 1.2, 0), intro * intro);
       camera.lookAt(look);
 
       sprites.forEach(s => { s.position.y = s.userData.base + (reduce ? 0 : Math.sin(t / 1600 + s.userData.ph) * 0.25); });
