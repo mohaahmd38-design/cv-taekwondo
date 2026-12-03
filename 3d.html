@@ -189,7 +189,7 @@ body.leaving::after{content:"";position:fixed;inset:0;z-index:999;background:#07
     roll.castShadow = true; scene.add(roll);
 
     // ---- a real dojo room : puzzle mats, plaster walls with wooden wainscot, mirror, windows, ceiling lights, bags
-    const FL = Y_MIN - 0.9, CEIL = FL + 6.2, HS = 18;
+    const FL = Y_MIN - 0.9, CEIL = FL + 8, HS = 18;
     const tex = (c, rx, ry, srgb = true) => { const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); if (srgb) t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; return t; };
     const cv = (w, h, fn) => { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h); return c; };
     const grain = (g, w, h, n, a) => { for (let i = 0; i < n; i++) { g.fillStyle = `rgba(${Math.random() < .5 ? '0,0,0' : '255,255,255'},${Math.random() * a})`; g.fillRect(Math.random() * w, Math.random() * h, 1.5, 1.5); } };
@@ -206,14 +206,14 @@ body.leaving::after{content:"";position:fixed;inset:0;z-index:999;background:#07
     // walls : plaster above, wooden wainscot below
     const wallC = cv(1024, 512, (g, w, h) => {
       g.fillStyle = '#b9b0a0'; g.fillRect(0, 0, w, h); grain(g, w, h, 30000, .05);
-      const wh = h * 1.2 / 6.2; g.fillStyle = '#5b3a22'; g.fillRect(0, h - wh, w, wh);
+      const wh = h * 1.2 / 8; g.fillStyle = '#5b3a22'; g.fillRect(0, h - wh, w, wh);
       for (let x = 0; x < w; x += 24) { g.fillStyle = `rgba(0,0,0,${.12 + (x * 31 % 7) / 60})`; g.fillRect(x, h - wh, 2, wh); }
       grain(g, w, wh, 6000, .08);
       g.fillStyle = '#3d2615'; g.fillRect(0, h - wh - 10, w, 10);
     });
     const wallM = new THREE.MeshStandardMaterial({ map: tex(wallC, 3, 1), roughness: 0.9 });
     const walls = [[0, -HS, 0], [HS, 0, -Math.PI / 2], [0, HS, Math.PI], [-HS, 0, Math.PI / 2]];
-    walls.forEach(([x, z, ry]) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(HS * 2, 6.2), wallM); m.position.set(x, FL + 3.1, z); m.rotation.y = ry; m.receiveShadow = true; scene.add(m); });
+    walls.forEach(([x, z, ry]) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(HS * 2, 8), wallM); m.position.set(x, FL + 4, z); m.rotation.y = ry; m.receiveShadow = true; scene.add(m); });
     // ceiling with light panels
     const ceil = new THREE.Mesh(new THREE.PlaneGeometry(HS * 2, HS * 2), new THREE.MeshStandardMaterial({ color: 0x2a2a2e, roughness: 1 }));
     ceil.rotation.x = Math.PI / 2; ceil.position.y = CEIL; scene.add(ceil);
@@ -229,7 +229,7 @@ body.leaving::after{content:"";position:fixed;inset:0;z-index:999;background:#07
     // windows (south), evening light
     const winC = cv(256, 256, (g) => { const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#2b3f63'); gr.addColorStop(1, '#a4704a'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); g.fillStyle = '#1a1410'; g.fillRect(124, 0, 8, 256); g.fillRect(0, 124, 256, 8); g.lineWidth = 16; g.strokeStyle = '#1a1410'; g.strokeRect(0, 0, 256, 256); });
     const winM = new THREE.MeshBasicMaterial({ map: tex(winC, 1, 1) });
-    [-8, 0, 8].forEach(x => { const m = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 2.6), winM); m.position.set(x, FL + 3.4, HS - 0.03); m.rotation.y = Math.PI; scene.add(m); });
+    [-8, 0, 8].forEach(x => { const m = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 2.6), winM); m.position.set(x, FL + 3.8, HS - 0.03); m.rotation.y = Math.PI; scene.add(m); });
     // banners on the walls
     const banner = (txt, sub, x, y, z, ry) => {
       const c = document.createElement('canvas'); c.width = 512; c.height = 1280; const g = c.getContext('2d');
@@ -246,7 +246,7 @@ body.leaving::after{content:"";position:fixed;inset:0;z-index:999;background:#07
       m.position.set(x, y, z); m.rotation.y = ry; scene.add(m);
       const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.8, 8), new THREE.MeshStandardMaterial({ color: 0x3d2615 })); rod.rotation.z = Math.PI / 2; rod.position.set(x, y + 1.9, z); rod.rotation.y = ry; scene.add(rod);
     };
-    const BY = FL + 3.6;
+    const BY = FL + 4.4;
     banner('예의', 'COURTOISIE', -6, BY, -HS + 0.05, 0);
     banner('태권도', 'TAEKWONDO', 0, BY, -HS + 0.05, 0);
     banner('인내', 'PERSÉVÉRANCE', 6, BY, -HS + 0.05, 0);
@@ -265,7 +265,7 @@ body.leaving::after{content:"";position:fixed;inset:0;z-index:999;background:#07
     const bench = new THREE.Mesh(new THREE.BoxGeometry(8, 0.45, 0.6), new THREE.MeshStandardMaterial({ color: 0x6a4428, roughness: 0.7 })); bench.position.set(0, FL + 0.23, HS - 0.6); bench.castShadow = true; scene.add(bench);
     // floating dust in the light
     const DN = 500, dp = new Float32Array(DN * 3);
-    for (let i = 0; i < DN; i++) dp.set([(Math.random() - .5) * 22, FL + Math.random() * 6, (Math.random() - .5) * 22], i * 3);
+    for (let i = 0; i < DN; i++) dp.set([(Math.random() - .5) * 22, FL + Math.random() * 7.5, (Math.random() - .5) * 22], i * 3);
     const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.BufferAttribute(dp, 3));
     const dust = new THREE.Points(dg, new THREE.PointsMaterial({ color: 0xfff1d0, size: 0.035, transparent: true, opacity: 0.4, depthWrite: false }));
     scene.add(dust);
@@ -295,9 +295,9 @@ body.leaving::after{content:"";position:fixed;inset:0;z-index:999;background:#07
       roll.visible = head < A_MAX - 0.05;
       rim.position.copy(hp).multiplyScalar(1.15).setY(hp.y + 1.5);
 
-      const narrow = camera.aspect < 0.8 ? 1.4 : 1, ca = head - 0.55 + mx * 0.25, cr = Math.min(HS - 1.2, RA(head) + 3.6 * narrow);
+      const narrow = camera.aspect < 0.8 ? 1.4 : 1, ca = head - 0.55 + mx * 0.25, cr = Math.min(HS - 1.2, RA(head) + 6.5 * narrow);
       if (camera.fov !== (narrow > 1 ? 68 : 52)) { camera.fov = narrow > 1 ? 68 : 52; camera.updateProjectionMatrix(); }
-      camPos.set(cr * Math.cos(ca), Math.min(CEIL - 0.8, hp.y + 2.1 - my * 0.6), cr * Math.sin(ca));
+      camPos.set(cr * Math.cos(ca), Math.min(CEIL - 0.7, hp.y + 5 - my * 0.6), cr * Math.sin(ca));
       const intro = 1 - Math.min(1, cur / 0.07);
       if (intro > 0) { const wide = new THREE.Vector3(8.5, CEIL - 1.3, 8); camPos.lerp(wide, intro * intro); }
       camera.position.lerp(camPos, reduce ? 1 : 0.12);
