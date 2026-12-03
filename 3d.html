@@ -99,79 +99,101 @@ body.leaving::after{content:"";position:fixed;inset:0;z-index:999;background:#07
 
   if (renderer) {
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x07070a);
-    scene.fog = new THREE.Fog(0x07070a, 14, 42);
+    scene.fog = new THREE.Fog(0x07070a, 16, 46);
     const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 120);
 
-    scene.add(new THREE.HemisphereLight(0xfff3dd, 0x10131c, 0.75));
-    const key = new THREE.DirectionalLight(0xffffff, 0.9); key.position.set(8, 14, 6); scene.add(key);
-    const rim = new THREE.PointLight(0xd9b24a, 0.9, 30); scene.add(rim);
+    scene.add(new THREE.HemisphereLight(0xdfe6ff, 0x0a0b10, 0.45));
+    const key = new THREE.DirectionalLight(0xfff4e6, 1.7); key.position.set(9, 18, 7);
+    key.castShadow = true; key.shadow.mapSize.set(2048, 2048);
+    Object.assign(key.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 60 });
+    key.shadow.bias = -0.0005; scene.add(key);
+    const fill = new THREE.DirectionalLight(0x9fb4ff, 0.45); fill.position.set(-10, 6, -8); scene.add(fill);
+    const rim = new THREE.PointLight(0xd9b24a, 1.1, 22); scene.add(rim);
 
     // helix path of the belt
     const R = 5, TOP = 9, DROP = 1.15, A_MAX = Math.PI * 2 * 3.1;
     const P = a => new THREE.Vector3(R * Math.cos(a), TOP - DROP * a, R * Math.sin(a));
     const Y_MIN = TOP - DROP * A_MAX;
 
-    // belt textures : black cloth, stitching, gold embroidery at the start
-    // the name is drawn mirrored on the outer face so it reads left to right from outside, and normally on the inner face
-    const beltTex = mirror => {
-      const tc = document.createElement('canvas'); tc.width = 4096; tc.height = 128;
-      const g = tc.getContext('2d');
-      g.fillStyle = '#0c0c0e'; g.fillRect(0, 0, 4096, 128);
-      g.strokeStyle = 'rgba(255,255,255,.09)'; g.lineWidth = 2;
-      [18, 40, 64, 88, 110].forEach(y => { g.beginPath(); g.setLineDash([10, 8]); g.moveTo(0, y); g.lineTo(4096, y); g.stroke(); });
-      g.setLineDash([]);
-      g.fillStyle = '#d9b24a'; g.font = '64px Anton, Impact, sans-serif'; g.textBaseline = 'middle';
-      const name = 'HAMED MOHAMED-ALI', w = g.measureText(name).width;
-      if (mirror) { g.save(); g.translate(60 + w, 0); g.scale(-1, 1); g.fillText(name, 0, 66); g.restore(); }
-      else g.fillText(name, 60, 66);
-      const club = 'TKD IDA', cw = g.measureText(club).width;
-      if (mirror) { g.save(); g.translate(4096 - 60, 0); g.scale(-1, 1); g.fillText(club, 0, 66); g.restore(); }
-      else g.fillText(club, 4096 - 60 - cw, 66);
-      const t = new THREE.CanvasTexture(tc); t.anisotropy = 4; return t;
+    // woven cotton tile, like a real black belt
+    const weaveTile = (bump) => {
+      const c = document.createElement('canvas'); c.width = c.height = 16;
+      const g = c.getContext('2d');
+      g.fillStyle = bump ? '#606060' : '#111114'; g.fillRect(0, 0, 16, 16);
+      const cell = (x, y, w, h, v) => { g.fillStyle = v; g.beginPath(); g.ellipse(x + w / 2, y + h / 2, w / 2, h / 2, 0, 0, Math.PI * 2); g.fill(); };
+      const hi = bump ? '#d8d8d8' : '#1e1e23', mid = bump ? '#a0a0a0' : '#18181c';
+      cell(1, 1, 6, 6, hi); cell(9, 9, 6, 6, hi); cell(9, 1, 6, 6, mid); cell(1, 9, 6, 6, mid);
+      return c;
     };
-    const texOut = beltTex(true), texIn = beltTex(false);
+    const maxT = Math.min(16384, renderer.capabilities.maxTextureSize || 4096);
+    // belt textures : weave, lengthwise stitching, gold embroidery at both ends
+    // the name is drawn mirrored on the outer face so it reads left to right from outside, and normally on the inner face
+    const beltTex = (mirror, bump) => {
+      const tc = document.createElement('canvas'); tc.width = maxT; tc.height = 128;
+      const g = tc.getContext('2d');
+      g.fillStyle = g.createPattern(weaveTile(bump), 'repeat'); g.fillRect(0, 0, maxT, 128);
+      g.strokeStyle = bump ? 'rgba(0,0,0,.8)' : 'rgba(0,0,0,.55)'; g.lineWidth = 3;
+      [14, 37, 64, 91, 114].forEach(y => { g.beginPath(); g.moveTo(0, y); g.lineTo(maxT, y); g.stroke(); });
+      g.fillStyle = bump ? '#ffffff' : '#d9b24a'; g.font = '62px Anton, Impact, sans-serif'; g.textBaseline = 'middle';
+      const sc = maxT / 4096;
+      const put = (txt, x0) => { const w = g.measureText(txt).width; if (mirror) { g.save(); g.translate(x0 + w, 0); g.scale(-1, 1); g.fillText(txt, 0, 66); g.restore(); } else g.fillText(txt, x0, 66); return w; };
+      put('HAMED MOHAMED-ALI', 60 * sc);
+      const cw = g.measureText('TKD IDA').width; put('TKD IDA', maxT - 60 * sc - cw);
+      const t = new THREE.CanvasTexture(tc); t.anisotropy = renderer.capabilities.getMaxAnisotropy(); if (!bump) t.encoding = THREE.sRGBEncoding; return t;
+    };
+    const texOut = beltTex(true, false), texIn = beltTex(false, false), bumpOut = beltTex(true, true), bumpIn = beltTex(false, true);
 
-    // ribbon geometry along the helix
-    const SEG = 900, W = 0.95;
-    const pos = new Float32Array((SEG + 1) * 2 * 3), uv = new Float32Array((SEG + 1) * 2 * 2), nor = new Float32Array((SEG + 1) * 2 * 3);
-    for (let i = 0; i <= SEG; i++) {
-      const a = (i / SEG) * A_MAX, p = P(a), n = new THREE.Vector3(Math.cos(a), 0, Math.sin(a));
-      const tilt = 0.18 * Math.sin(a * 2.3);
-      for (let s = 0; s < 2; s++) {
-        const k = (i * 2 + s), dy = (s ? 1 : -1) * W / 2;
-        pos[k * 3] = p.x + n.x * dy * tilt; pos[k * 3 + 1] = p.y + dy; pos[k * 3 + 2] = p.z + n.z * dy * tilt;
-        nor[k * 3] = n.x; nor[k * 3 + 1] = 0; nor[k * 3 + 2] = n.z;
-        uv[k * 2] = i / SEG; uv[k * 2 + 1] = s;
+    // belt with real thickness : outer face, inner face, top and bottom edges
+    const SEG = 900, W = 0.95, TH = 0.11;
+    const frame = i => { const a = (i / SEG) * A_MAX; const p = P(a); const n = new THREE.Vector3(Math.cos(a), 0, Math.sin(a)); return { p, n }; };
+    const strip = (fa, fb, nf, flip) => {
+      const pos = new Float32Array((SEG + 1) * 6), nor = new Float32Array((SEG + 1) * 6), uv = new Float32Array((SEG + 1) * 4);
+      for (let i = 0; i <= SEG; i++) {
+        const f = frame(i), A = fa(f), B = fb(f), N = nf(f);
+        pos.set([A.x, A.y, A.z, B.x, B.y, B.z], i * 6); nor.set([N.x, N.y, N.z, N.x, N.y, N.z], i * 6); uv.set([i / SEG, 0, i / SEG, 1], i * 4);
       }
-    }
-    const idx = [];
-    for (let i = 0; i < SEG; i++) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    geo.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
-    geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
-    geo.setIndex(idx);
-    const beltOut = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: texOut, roughness: 0.78, metalness: 0.05, side: THREE.FrontSide }));
-    const beltIn = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: texIn, roughness: 0.78, metalness: 0.05, side: THREE.BackSide }));
-    scene.add(beltOut, beltIn);
+      const idx = [];
+      for (let i = 0; i < SEG; i++) { const a = i * 2; if (flip) idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); else idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setIndex(idx);
+      return g;
+    };
+    const up = new THREE.Vector3(0, 1, 0), dn = new THREE.Vector3(0, -1, 0);
+    const off = (f, side, dy) => f.p.clone().addScaledVector(f.n, side * TH / 2).add(new THREE.Vector3(0, dy, 0));
+    const gOut = strip(f => off(f, 1, -W / 2), f => off(f, 1, W / 2), f => f.n, false);
+    const gIn = strip(f => off(f, -1, -W / 2), f => off(f, -1, W / 2), f => f.n.clone().negate(), true);
+    const gTop = strip(f => off(f, -1, W / 2), f => off(f, 1, W / 2), () => up, false);
+    const gBot = strip(f => off(f, -1, -W / 2), f => off(f, 1, -W / 2), () => dn, true);
+    const cloth = (map, bump) => new THREE.MeshStandardMaterial({ map, bumpMap: bump, bumpScale: 0.018, roughness: 0.92, metalness: 0 });
+    const edgeMat = new THREE.MeshStandardMaterial({ color: 0x0b0b0d, roughness: 0.95 });
+    const beltParts = [new THREE.Mesh(gOut, cloth(texOut, bumpOut)), new THREE.Mesh(gIn, cloth(texIn, bumpIn)), new THREE.Mesh(gTop, edgeMat), new THREE.Mesh(gBot, edgeMat)];
+    beltParts.forEach(m => { m.castShadow = true; m.receiveShadow = true; scene.add(m); });
+    const geo = { setDrawRange: (a, n) => beltParts.forEach(m => m.geometry.setDrawRange(a, n)) };
 
-    // rolled part of the belt at the moving end
-    const roll = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, W, 28), new THREE.MeshStandardMaterial({ color: 0x141418, roughness: 0.7 }));
-    scene.add(roll);
-
-    // knot at the start
-    const knot = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.9, 0.5), new THREE.MeshStandardMaterial({ color: 0x111114, roughness: 0.7 }));
-    knot.position.copy(P(0)).add(new THREE.Vector3(0.25, 0, 0)); knot.rotation.y = Math.PI / 2; scene.add(knot);
+    // rolled part of the belt at the moving end : woven side, spiral layers on the caps
+    const sideT = new THREE.CanvasTexture(weaveTile(false)); sideT.wrapS = sideT.wrapT = THREE.RepeatWrapping; sideT.repeat.set(24, 8); sideT.encoding = THREE.sRGBEncoding;
+    const capC = document.createElement('canvas'); capC.width = capC.height = 256;
+    { const g = capC.getContext('2d'); g.fillStyle = '#0d0d10'; g.fillRect(0, 0, 256, 256); g.strokeStyle = '#2a2a31'; g.lineWidth = 3; g.beginPath();
+      for (let k = 0; k < 900; k++) { const a = k * 0.06, r = 18 + a * 4.4; if (r > 126) break; const x = 128 + r * Math.cos(a), y = 128 + r * Math.sin(a); k ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); }
+    const capT = new THREE.CanvasTexture(capC); capT.encoding = THREE.sRGBEncoding;
+    const capM = new THREE.MeshStandardMaterial({ map: capT, roughness: 0.9 });
+    const roll = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, W, 48), [new THREE.MeshStandardMaterial({ map: sideT, roughness: 0.92 }), capM, capM]);
+    roll.castShadow = true; scene.add(roll);
 
     // tatami floor : red and blue squares
     const fc = document.createElement('canvas'); fc.width = fc.height = 512;
     const f = fc.getContext('2d');
     for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { f.fillStyle = (x + y) % 2 ? '#5a1218' : '#102a60'; f.fillRect(x * 64, y * 64, 64, 64); f.strokeStyle = '#05050a'; f.lineWidth = 3; f.strokeRect(x * 64, y * 64, 64, 64); }
-    const ft = new THREE.CanvasTexture(fc); ft.wrapS = ft.wrapT = THREE.RepeatWrapping; ft.repeat.set(4, 4);
-    const floor = new THREE.Mesh(new THREE.PlaneGeometry(64, 64), new THREE.MeshStandardMaterial({ map: ft, roughness: 0.95, color: 0x9a9a9a }));
-    floor.rotation.x = -Math.PI / 2; floor.position.y = Y_MIN - 3.4; scene.add(floor);
+    const ft = new THREE.CanvasTexture(fc); ft.wrapS = ft.wrapT = THREE.RepeatWrapping; ft.encoding = THREE.sRGBEncoding; ft.repeat.set(4, 4);
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(64, 64), new THREE.MeshStandardMaterial({ map: ft, roughness: 0.95, color: 0x4a4a4a }));
+    floor.rotation.x = -Math.PI / 2; floor.position.y = Y_MIN - 3.4; floor.receiveShadow = true; scene.add(floor);
 
     // faint floating Korean letters
     const glyphs = [...'태권도예의염치인내극기백절불굴'];
