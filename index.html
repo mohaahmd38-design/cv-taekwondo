@@ -79,7 +79,7 @@ body.leaving::after{content:"";position:fixed;inset:0;z-index:999;background:#07
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:8px;font-weight:800;text-decoration:none;border:2px solid #fff;color:#fff}
 .btn.g{background:var(--gold);border-color:var(--gold);color:#111}
 .btn:hover,.btn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.knot svg{display:block;width:100%;height:auto;max-height:500px;filter:drop-shadow(0 30px 40px #0009)}
+.knot svg{display:block;width:100%;height:auto;max-height:600px;filter:drop-shadow(0 30px 40px #0009)}
 .mat{height:34px;background:repeating-linear-gradient(90deg,#183f92 0 68px,#a51f27 68px 136px);border-top:3px solid #000}
 .track{position:relative;max-width:1180px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px) 40px calc(max(5vw,16px) + 76px)}
 .belt{position:absolute;left:calc(max(5vw,16px) + 14px);top:0;width:40px;height:100%;overflow:hidden;z-index:2;border-radius:0 0 3px 3px}
@@ -185,58 +185,53 @@ footer{max-width:1180px;margin:0 auto;padding:16px max(5vw,16px) 28px;color:#a9a
       </div>
     </div>
     <div class="knot">
-      <svg viewBox="0 0 520 640" role="img" aria-label="Dobok blanc à col noir et ceinture noire brodée HAMED MOHAMED-ALI, et en coréen 하메드 모하메드 알리">
+      <svg viewBox="0 0 420 760" role="img" aria-label="Dobok blanc à col noir porté de face, ceinture noire brodée HAMED MOHAMED-ALI et 하메드 모하메드 알리">
         <defs>
-          <linearGradient id="body" x1="0" x2="1"><stop offset="0" stop-color="#d4d6db"/><stop offset=".22" stop-color="#f1f2f3"/><stop offset=".55" stop-color="#ffffff"/><stop offset=".85" stop-color="#eceef0"/><stop offset="1" stop-color="#c9ccd2"/></linearGradient>
-          <linearGradient id="slL" x1="1" x2="0"><stop offset="0" stop-color="#e9eaed"/><stop offset=".7" stop-color="#d3d5da"/><stop offset="1" stop-color="#b8bbc2"/></linearGradient>
-          <linearGradient id="slR" x1="0" x2="1"><stop offset="0" stop-color="#eeeff1"/><stop offset=".7" stop-color="#d6d8dd"/><stop offset="1" stop-color="#b3b6bd"/></linearGradient>
-          <linearGradient id="vin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a9da5"/><stop offset="1" stop-color="#d9dbe0"/></linearGradient>
-          <linearGradient id="col" x1="0" x2="1"><stop offset="0" stop-color="#16161a"/><stop offset=".5" stop-color="#26262c"/><stop offset="1" stop-color="#0c0c0e"/></linearGradient>
-          <linearGradient id="belt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2c33"/><stop offset=".2" stop-color="#141418"/><stop offset="1" stop-color="#07070a"/></linearGradient>
-          <linearGradient id="tail" x1="0" x2="1"><stop offset="0" stop-color="#202026"/><stop offset=".55" stop-color="#111114"/><stop offset="1" stop-color="#060607"/></linearGradient>
-          <radialGradient id="kn" cx=".45" cy=".25" r=".85"><stop offset="0" stop-color="#303037"/><stop offset="1" stop-color="#0a0a0c"/></radialGradient>
-          <linearGradient id="hem" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".10"/></linearGradient>
+          <linearGradient id="tb" x1="0" x2="1"><stop offset="0" stop-color="#d2d4d9"/><stop offset=".25" stop-color="#f2f3f4"/><stop offset=".55" stop-color="#ffffff"/><stop offset=".85" stop-color="#eef0f2"/><stop offset="1" stop-color="#cdd0d5"/></linearGradient>
+          <linearGradient id="sv" x1="0" x2="1"><stop offset="0" stop-color="#c3c6cc"/><stop offset=".55" stop-color="#eceef0"/><stop offset="1" stop-color="#d6d8dc"/></linearGradient>
+          <linearGradient id="pl" x1="0" x2="1"><stop offset="0" stop-color="#cfd2d7"/><stop offset=".5" stop-color="#f5f6f7"/><stop offset="1" stop-color="#dfe1e5"/></linearGradient>
+          <linearGradient id="vi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f939b"/><stop offset="1" stop-color="#d4d7dc"/></linearGradient>
+          <linearGradient id="bl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d2d34"/><stop offset=".25" stop-color="#141418"/><stop offset="1" stop-color="#08080a"/></linearGradient>
+          <linearGradient id="tl" x1="0" x2="1"><stop offset="0" stop-color="#222228"/><stop offset=".55" stop-color="#111114"/><stop offset="1" stop-color="#060607"/></linearGradient>
+          <radialGradient id="kn" cx=".45" cy=".3" r=".8"><stop offset="0" stop-color="#34343c"/><stop offset="1" stop-color="#0a0a0c"/></radialGradient>
         </defs>
-        <ellipse cx="260" cy="626" rx="200" ry="9" fill="#000" opacity=".5"/>
-        <!-- sleeves, long -->
-        <path d="M150 84 Q100 96 82 150 L36 456 Q66 472 112 470 L150 250 Z" fill="url(#slL)"/>
-        <path d="M370 84 Q420 96 438 150 L484 456 Q454 472 408 470 L370 250 Z" fill="url(#slR)"/>
-        <path d="M36 456 Q66 472 112 470 L114 452 Q72 456 40 440 Z" fill="#c2c5cb"/>
-        <path d="M484 456 Q454 472 408 470 L406 452 Q448 456 480 440 Z" fill="#bcbfc6"/>
-        <!-- body -->
-        <path d="M150 84 Q205 62 260 62 Q315 62 370 84 L392 250 L388 606 Q260 622 132 606 L128 250 Z" fill="url(#body)"/>
-        <path d="M132 470 L388 470 L388 606 Q260 622 132 606 Z" fill="url(#hem)"/>
-        <!-- V opening -->
-        <path d="M222 66 Q260 58 298 66 L260 262 Z" fill="url(#vin)"/>
-        <!-- black collar: back band + two lapels -->
-        <path d="M196 70 Q260 50 324 70 L314 80 Q260 64 206 80 Z" fill="#101013"/>
-        <path d="M196 70 L224 66 L262 266 L258 300 Z" fill="url(#col)"/>
-        <path d="M324 70 L296 66 L258 266 L262 300 Z" fill="url(#col)"/>
-        <path d="M224 66 L262 266 L296 66" fill="none" stroke="#3a3a42" stroke-width="1.5"/>
-        <!-- front overlap seam -->
-        <path d="M260 300 Q252 450 240 606" fill="none" stroke="#c7cad0" stroke-width="2"/>
-        <!-- belt band -->
-        <path d="M126 360 Q260 380 394 360 L394 402 Q260 424 126 402 Z" fill="url(#belt)"/>
-        <path d="M126 360 Q260 380 394 360" fill="none" stroke="#3d3d45" stroke-width="2"/>
-        <g fill="none" stroke="#ffffff10"><path d="M126 374 Q260 394 394 374M126 388 Q260 408 394 388"/></g>
+        <ellipse cx="210" cy="744" rx="130" ry="8" fill="#000" opacity=".5"/>
+        <!-- pants -->
+        <path d="M140 420 L206 420 L202 728 Q176 734 150 728 Z" fill="url(#pl)"/>
+        <path d="M214 420 L280 420 L270 728 Q244 734 218 728 Z" fill="url(#pl)"/>
+        <path d="M206 430 L214 430 L212 520 Z" fill="#000" opacity=".12"/>
+        <path d="M150 716 Q176 722 202 716 L202 728 Q176 734 150 728 Z M218 716 Q244 722 270 716 L270 728 Q244 734 218 728 Z" fill="#c7cad0"/>
+        <!-- sleeves -->
+        <path d="M118 80 Q90 92 86 140 L74 402 Q94 410 114 406 L134 176 Z" fill="url(#sv)"/>
+        <path d="M302 80 Q330 92 334 140 L346 402 Q326 410 306 406 L286 176 Z" fill="url(#sv)"/>
+        <path d="M74 402 Q94 410 114 406 L115 392 Q94 396 76 388 Z" fill="#c2c5cb"/>
+        <path d="M346 402 Q326 410 306 406 L305 392 Q326 396 344 388 Z" fill="#c2c5cb"/>
+        <!-- tunic -->
+        <path d="M118 80 Q164 62 210 62 Q256 62 302 80 L286 176 L296 446 Q210 462 124 446 L134 176 Z" fill="url(#tb)"/>
+        <path d="M124 446 Q210 462 296 446 L295 434 Q210 450 125 434 Z" fill="#cfd2d7"/>
+        <!-- thin black V collar -->
+        <path d="M188 66 Q210 60 232 66 L210 150 Z" fill="url(#vi)"/>
+        <path d="M176 70 Q210 56 244 70 L238 78 Q210 66 182 78 Z" fill="#111114"/>
+        <path d="M176 70 L190 66 L212 150 L208 166 Z" fill="#141418"/>
+        <path d="M244 70 L230 66 L208 150 L212 166 Z" fill="#141418"/>
+        <!-- belt -->
+        <path d="M134 300 Q210 312 286 300 L287 324 Q210 336 133 324 Z" fill="url(#bl)"/>
+        <path d="M134 300 Q210 312 286 300" fill="none" stroke="#3d3d45" stroke-width="1.5"/>
         <!-- tails -->
-        <g transform="translate(238,400) rotate(7)">
-          <path d="M-25 0 H25 L25 214 H-25 Z" fill="url(#tail)"/>
-          <path d="M-25 0 H-20 V214 H-25 Z" fill="#2c2c33"/>
-          <g stroke="#ffffff0e"><path d="M-10 6V212M0 6V212M10 6V212"/></g>
-          <text x="0" y="0" transform="translate(0,112) rotate(90)" text-anchor="middle" dominant-baseline="central" fill="#d9b24a" font-family="Anton,Impact,sans-serif" font-size="15" letter-spacing="1.3">HAMED MOHAMED-ALI</text>
+        <g transform="translate(194,322) rotate(6)">
+          <path d="M-14 0 H14 V156 H-14 Z" fill="url(#tl)"/>
+          <path d="M-14 0 H-11 V156 H-14 Z" fill="#2e2e35"/>
+          <text x="0" y="0" transform="translate(0,82) rotate(90)" text-anchor="middle" dominant-baseline="central" fill="#d9b24a" font-family="Anton,Impact,sans-serif" font-size="11.5" letter-spacing=".9">HAMED MOHAMED-ALI</text>
         </g>
-        <g transform="translate(284,400) rotate(-6)">
-          <path d="M-25 0 H25 V226 H-25 Z" fill="url(#tail)"/>
-          <path d="M20 0 H25 V226 H20 Z" fill="#050506"/>
-          <g stroke="#ffffff0e"><path d="M-10 6V224M0 6V224M10 6V224"/></g>
-          <g fill="#d9b24a" font-family="'Noto Sans KR',sans-serif" font-weight="700" font-size="15" text-anchor="middle"><text x="0" y="40">하</text><text x="0" y="58">메</text><text x="0" y="76">드</text><text x="0" y="101">모</text><text x="0" y="119">하</text><text x="0" y="137">메</text><text x="0" y="155">드</text><text x="0" y="180">알</text><text x="0" y="198">리</text></g>
+        <g transform="translate(224,322) rotate(-5)">
+          <path d="M-14 0 H14 V166 H-14 Z" fill="url(#tl)"/>
+          <path d="M11 0 H14 V166 H11 Z" fill="#050506"/>
+          <g fill="#d9b24a" font-family="'Noto Sans KR',sans-serif" font-weight="700" font-size="11.5" text-anchor="middle"><text x="0" y="22">하</text><text x="0" y="36.5">메</text><text x="0" y="51.0">드</text><text x="0" y="70.5">모</text><text x="0" y="85.0">하</text><text x="0" y="99.5">메</text><text x="0" y="114.0">드</text><text x="0" y="133.5">알</text><text x="0" y="148.0">리</text></g>
         </g>
         <!-- knot -->
-        <path d="M228 352 Q262 340 296 352 L302 414 Q262 428 222 414 Z" fill="url(#kn)"/>
-        <path d="M230 354 Q262 343 294 354 L292 366 Q262 357 232 366 Z" fill="#3a3a42"/>
-        <path d="M232 384 Q262 398 292 384" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round"/>
-        <path d="M244 360 L250 418 M280 360 L274 418" stroke="#000" stroke-width="2" opacity=".55"/>
+        <path d="M192 296 Q210 290 228 296 L232 332 Q210 340 188 332 Z" fill="url(#kn)"/>
+        <path d="M194 298 Q210 292 226 298 L225 306 Q210 301 195 306 Z" fill="#3c3c44"/>
+        <path d="M194 316 Q210 324 226 316" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"/>
       </svg>
     </div>
   </div>
