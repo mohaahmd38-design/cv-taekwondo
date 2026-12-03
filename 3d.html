@@ -40,7 +40,7 @@ body.leaving::after{content:"";position:fixed;inset:0;z-index:999;background:#07
 :root[data-lang=en] .fr{display:none}
 @media (max-width:600px){.bar{display:none}.top{gap:8px}.top b{margin-right:auto}}
 .hint{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:5;font-weight:700;color:#ffffffb3;font-size:15px;transition:opacity .4s;text-align:center}
-.hint span{display:block;font:400 clamp(40px,7vw,84px)/1 Anton,Impact,sans-serif;color:#fff;letter-spacing:.01em;margin-bottom:8px}
+.hint .hn{display:block;font:400 clamp(40px,7vw,84px)/1 Anton,Impact,sans-serif;color:#fff;letter-spacing:.01em;margin-bottom:8px}
 .hint em{font-style:normal;color:var(--gold)}
 .cards{position:fixed;inset:0;z-index:4;pointer-events:none}
 .c3{position:absolute;left:0;top:0;width:min(360px,80vw);background:#0d0d11eb;border:1px solid #ffffff26;border-top:3px solid var(--gold);border-radius:12px;padding:18px 20px;opacity:0;will-change:transform,opacity;box-shadow:0 18px 40px #000a}
@@ -70,7 +70,7 @@ body.leaving::after{content:"";position:fixed;inset:0;z-index:999;background:#07
   <button class="lang" id="lang" type="button" aria-label="Changer de langue"><span class="l-fr">FR</span><span class="l-en">EN</span></button>
 </div>
 
-<div class="hint" id="hint"><span>HAMED Mohamed-Ali</span><span class="fr">Étudiant en BTS SIO · <em>faites défiler</em> : la ceinture se déroule</span><span class="en" lang="en">BTS SIO student · <em>scroll down</em>: the belt unrolls</span></div>
+<div class="hint" id="hint"><span class="hn">HAMED Mohamed-Ali</span><span class="fr">Étudiant en BTS SIO · <em>faites défiler</em> : la ceinture se déroule</span><span class="en" lang="en">BTS SIO student · <em>scroll down</em>: the belt unrolls</span></div>
 
 <div class="cards" id="cards">
   <article class="c3"><div class="n">하나 · Hana</div><h2><span class="fr">Profil</span><span class="en" lang="en">Profile</span></h2><p><span class="fr">Étudiant en 1re année de BTS SIO, je recherche un stage en informatique (support, réseaux ou développement) du <strong>31 mai au 2 juillet 2027</strong>. Passionné de web et de cybersécurité.</span><span class="en" lang="en">First-year BTS SIO student (2-year IT degree), I am looking for an IT internship (support, networks or development) from <strong>May 31 to July 2, 2027</strong>. Passionate about web and cybersecurity.</span></p></article>
@@ -106,7 +106,7 @@ body.leaving::after{content:"";position:fixed;inset:0;z-index:999;background:#07
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x07070a);
-    scene.fog = new THREE.Fog(0x07070a, 16, 46);
+    scene.fog = new THREE.Fog(0x07070a, 22, 60);
     const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 120);
 
     scene.add(new THREE.HemisphereLight(0xdfe6ff, 0x0a0b10, 0.45));
@@ -192,8 +192,50 @@ body.leaving::after{content:"";position:fixed;inset:0;z-index:999;background:#07
     const f = fc.getContext('2d');
     for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { f.fillStyle = (x + y) % 2 ? '#5a1218' : '#102a60'; f.fillRect(x * 64, y * 64, 64, 64); f.strokeStyle = '#05050a'; f.lineWidth = 3; f.strokeRect(x * 64, y * 64, 64, 64); }
     const ft = new THREE.CanvasTexture(fc); ft.wrapS = ft.wrapT = THREE.RepeatWrapping; ft.encoding = THREE.sRGBEncoding; ft.repeat.set(4, 4);
-    const floor = new THREE.Mesh(new THREE.PlaneGeometry(64, 64), new THREE.MeshStandardMaterial({ map: ft, roughness: 0.95, color: 0x4a4a4a }));
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(64, 64), new THREE.MeshStandardMaterial({ map: ft, roughness: 0.95, color: 0x383838 }));
     floor.rotation.x = -Math.PI / 2; floor.position.y = Y_MIN - 3.4; floor.receiveShadow = true; scene.add(floor);
+
+    // dojang around the belt : wooden walls, a hanging banner, a pool of light and floating dust
+    const wc = document.createElement('canvas'); wc.width = 1024; wc.height = 256;
+    { const g = wc.getContext('2d');
+      for (let x = 0; x < 1024; x += 32) { const l = 14 + ((x * 7919) % 9); g.fillStyle = `hsl(28,32%,${l}%)`; g.fillRect(x, 0, 32, 256); g.fillStyle = 'rgba(0,0,0,.45)'; g.fillRect(x + 30, 0, 2, 256);
+        for (let k = 0; k < 6; k++) { g.strokeStyle = 'rgba(255,220,170,.05)'; g.beginPath(); g.moveTo(x + 4 + k * 4, 0); g.bezierCurveTo(x + 8 + k * 4, 90, x + k * 4, 170, x + 6 + k * 4, 256); g.stroke(); } } }
+    const wt = new THREE.CanvasTexture(wc); wt.wrapS = THREE.RepeatWrapping; wt.repeat.set(6, 1); wt.encoding = THREE.sRGBEncoding;
+    const WALL_R = 24, WALL_H = TOP - Y_MIN + 16;
+    const wall = new THREE.Mesh(new THREE.CylinderGeometry(WALL_R, WALL_R, WALL_H, 96, 1, true), new THREE.MeshStandardMaterial({ map: wt, roughness: 0.85, side: THREE.BackSide }));
+    wall.position.y = Y_MIN - 3.4 + WALL_H / 2; wall.receiveShadow = true; scene.add(wall);
+    // red wall band at waist height, like a dojang
+    const band = new THREE.Mesh(new THREE.CylinderGeometry(WALL_R - 0.05, WALL_R - 0.05, 1.2, 96, 1, true), new THREE.MeshStandardMaterial({ color: 0x5c1015, roughness: 0.8, side: THREE.BackSide }));
+    band.position.y = Y_MIN - 3.4 + 2.2; scene.add(band);
+    // banners
+    const banner = (txt, sub, ang, y) => {
+      const c = document.createElement('canvas'); c.width = 512; c.height = 1280; const g = c.getContext('2d');
+      const gr = g.createLinearGradient(0, 0, 512, 0); gr.addColorStop(0, '#5a0f14'); gr.addColorStop(.5, '#7a1820'); gr.addColorStop(1, '#5a0f14');
+      g.fillStyle = gr; g.fillRect(0, 0, 512, 1280);
+      g.strokeStyle = '#d9b24a'; g.lineWidth = 10; g.strokeRect(26, 26, 460, 1228);
+      g.fillStyle = '#e8c766'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = 'bold 250px "Noto Sans CJK KR","Noto Sans KR",sans-serif';
+      const n = [...txt].length, fs = n > 3 ? 210 : 250, step = n > 3 ? 235 : 300;
+      g.font = `bold ${fs}px "Noto Sans CJK KR","Noto Sans KR",sans-serif`;
+      [...txt].forEach((ch, i) => g.fillText(ch, 256, 220 + i * step));
+      g.font = '54px Anton, Impact, sans-serif'; g.fillText(sub, 256, 1170);
+      const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding;
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(4, 10), new THREE.MeshStandardMaterial({ map: t, roughness: 0.9, side: THREE.DoubleSide }));
+      const r = WALL_R - 0.4; m.position.set(r * Math.cos(ang), y, r * Math.sin(ang)); m.lookAt(0, y, 0); scene.add(m);
+    };
+    banner('태권도', 'TAEKWONDO', -0.9, TOP - 3);
+    banner('예의', 'COURTOISIE', -0.9 + 0.75, TOP - 8);
+    banner('인내', 'PERSÉVÉRANCE', -0.9 - 0.75, TOP - 8);
+    banner('극기', 'MAÎTRISE', 2.4, TOP - 14);
+    banner('백절불굴', 'INDOMPTABLE', 3.6, TOP - 20);
+    // pool of light
+    const spot = new THREE.SpotLight(0xfff0d8, 0.9, 70, 0.55, 0.6, 1.2); spot.position.set(0, TOP + 16, 0); spot.target.position.set(0, Y_MIN - 3.4, 0);
+    scene.add(spot, spot.target);
+    // dust
+    const DN = 600, dp = new Float32Array(DN * 3);
+    for (let i = 0; i < DN; i++) { const a = Math.random() * 6.283, r = Math.random() * 14; dp.set([r * Math.cos(a), Y_MIN - 3 + Math.random() * (TOP - Y_MIN + 10), r * Math.sin(a)], i * 3); }
+    const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.BufferAttribute(dp, 3));
+    const dust = new THREE.Points(dg, new THREE.PointsMaterial({ color: 0xfff1d0, size: 0.06, transparent: true, opacity: 0.45, depthWrite: false }));
+    scene.add(dust);
 
     // faint floating Korean letters
     const glyphs = [...'태권도예의염치인내극기백절불굴'];
@@ -211,7 +253,7 @@ body.leaving::after{content:"";position:fixed;inset:0;z-index:999;background:#07
 
     // cards anchored along the helix
     const cards = [...document.querySelectorAll('.c3')];
-    const anchors = cards.map((_, i) => 1.3 + i * ((A_MAX - 2.2) / (cards.length - 1)));
+    const anchors = cards.map((_, i) => 2.3 + i * ((A_MAX - 3.2) / (cards.length - 1)));
     const hint = document.getElementById('hint'), prog = document.getElementById('prog'), end = document.getElementById('end');
 
     let target = 0, cur = reduce ? 0 : 0, mx = 0, my = 0;
@@ -225,7 +267,8 @@ body.leaving::after{content:"";position:fixed;inset:0;z-index:999;background:#07
     const v = new THREE.Vector3(), camPos = new THREE.Vector3(), look = new THREE.Vector3();
     const tick = t => {
       cur += (target - cur) * (reduce ? 1 : 0.08);
-      const head = 0.25 + cur * (A_MAX - 0.25);
+      const head = 1.4 + cur * (A_MAX - 1.4);
+      dust.rotation.y = t / 40000;
       geo.setDrawRange(0, Math.max(6, Math.floor((head / A_MAX) * SEG) * 6));
       const hp = P(head);
       roll.position.copy(hp); roll.rotation.y = -head;
@@ -234,8 +277,11 @@ body.leaving::after{content:"";position:fixed;inset:0;z-index:999;background:#07
 
       const narrow = camera.aspect < 0.8 ? 1.75 : 1, ca = head - 0.55 + mx * 0.25, cr = (R + 8.5 - Math.min(cur * 2, 1.5)) * narrow;
       camPos.set(cr * Math.cos(ca), hp.y + 3.2 - my * 1.2, cr * Math.sin(ca));
+      const intro = 1 - Math.min(1, cur / 0.07);
+      if (intro > 0) { const wide = new THREE.Vector3(Math.cos(0.6) * 17 * narrow, TOP + 3.5, Math.sin(0.6) * 17 * narrow); camPos.lerp(wide, intro * intro); }
       camera.position.lerp(camPos, reduce ? 1 : 0.12);
       look.set(0, hp.y + 0.2, 0).lerp(hp, 0.55);
+      if (intro > 0) look.lerp(new THREE.Vector3(0, (TOP + Y_MIN) / 2 + 1, 0), intro * intro);
       camera.lookAt(look);
 
       sprites.forEach(s => { s.position.y = s.userData.base + (reduce ? 0 : Math.sin(t / 1600 + s.userData.ph) * 0.25); });
