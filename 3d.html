@@ -60,12 +60,40 @@ body.leaving::after{content:"";position:fixed;inset:0;z-index:999;background:#07
 .nogl #scene,.nogl .cards,.nogl .hint{display:none}
 @media (max-width:600px){.c3{padding:14px 16px}.c3 h2{font-size:24px}.top b{font-size:16px}}
 </style>
+
+<style id="printcss">#printcv{display:none}
+@media print{
+@page{size:A4;margin:0}
+html,body{background:#fff!important}
+body>*:not(#printcv){display:none!important}
+#printcv{display:block!important;color:#1a1a1a;font:13.5px/1.45 "Source Sans 3","Segoe UI",Arial,sans-serif;text-align:left}
+#printcv *{box-sizing:border-box;animation:none!important;transition:none!important}
+#printcv a{color:#1a1a1a;text-decoration:none}
+#printcv .sheet{width:210mm;height:297mm;overflow:hidden;padding:14mm 16mm 12mm;margin:0;background:#fff}
+:root:not([data-lang=en]) #printcv .sheet.en,:root[data-lang=en] #printcv .sheet.fr{display:none}
+#printcv h1{margin:0;font-size:28px;line-height:1.1;color:#1a1a1a;font-family:inherit;text-transform:none;letter-spacing:0}
+#printcv .role{margin:4px 0 0;font-size:15px;font-weight:600;color:#444}
+#printcv .ct{display:flex;flex-wrap:wrap;gap:2px 18px;margin:6px 0 0;color:#333}
+#printcv header{padding:0 0 10px;border-bottom:1.5px solid #1a1a1a;margin-bottom:12px;position:static;background:none}
+#printcv section{margin:0 0 11px;padding:0;min-height:0;background:none;border:0}
+#printcv h2{margin:0 0 6px;font-size:15px;color:#1a1a1a;padding:0 0 3px;border-bottom:1px solid #bbb;text-transform:uppercase;letter-spacing:.04em;font-family:inherit;line-height:1.3}
+#printcv p{margin:0;color:#1a1a1a;font-size:inherit}
+#printcv .row{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;margin-bottom:6px;padding:0;border:0;background:none}
+#printcv .d,#printcv .g{color:#555}
+#printcv ul{margin:3px 0 0;padding-left:16px;list-style:disc}
+#printcv li{display:list-item;padding:0;border:0;background:none}
+#printcv .skills{display:grid;grid-template-columns:118px minmax(0,1fr);gap:3px 14px}
+#printcv .sk{font-weight:600}
+#printcv .two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+#printcv .two div{margin-bottom:3px}
+}</style>
 </head>
 <body>
 <canvas id="scene" aria-hidden="true"></canvas>
 <div class="top">
   <b><span>HAMED</span> MOHAMED-ALI</b>
   <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+  <a class="view" href="cv.html" style="margin-right:6px"><span class="fr">Imprimer</span><span class="en" lang="en">Print</span></a>
   <a class="view" href="https://mohaahmd38-design.github.io/cv-taekwondo/" aria-label="Revenir à la version normale"><span>Normal</span><span class="on">3D</span></a>
   <button class="lang" id="lang" type="button" aria-label="Changer de langue"><span class="l-fr">FR</span><span class="l-en">EN</span></button>
 </div>
@@ -353,5 +381,25 @@ body.leaving::after{content:"";position:fixed;inset:0;z-index:999;background:#07
   setLang(saved);
 }
 </script>
+
+<div id="printcv" aria-hidden="true"><article class="sheet fr" lang="fr">
+<header><h1>HAMED Mohamed-Ali</h1><p class="role">Étudiant en BTS SIO · recherche un stage du 31 mai au 2 juillet 2027</p>
+<p class="ct"><span>06 89 16 20 49</span><span>mohaahmd38@gmail.com</span><span>L'Isle-d'Abeau (38080)</span><span><a href="https://mohaahmd38-design.github.io/cv-taekwondo/">mohaahmd38-design.github.io/cv-taekwondo</a></span></p></header>
+<section><h2>Profil</h2><p>Étudiant en 1re année de BTS SIO, je recherche un stage en informatique (support, réseaux ou développement). Passionné de web et de cybersécurité, je mène mes projets de A à Z, du design à la mise en ligne.</p></section>
+<section><h2>Formation</h2><div class="row"><span class="d">Depuis 2026</span><div><b>BTS SIO (Services informatiques aux organisations)</b><br><span class="g">Lycée Ella Fitzgerald, Saint-Romain-en-Gal</span></div></div><div class="row"><span class="d">2026</span><div><b>Baccalauréat général · spécialités Numérique et sciences informatiques (NSI) et Mathématiques</b><br><span class="g">Lycée Philibert Delorme</span></div></div></section>
+<section><h2>Expérience professionnelle</h2><div class="row"><span class="d">En cours</span><div><b>Vendeur indépendant</b> <i>· Vinted</i></div></div><div class="row"><span class="d">En cours</span><div><b>Entraîneur assistant de taekwondo</b> <i>· TKD IDA (Taekwondo L'Isle-d'Abeau)</i><ul><li>Aide à l'encadrement des entraînements ; diplôme d'instructeur fédéral en cours</li></ul></div></div></section>
+<section><h2>Projets</h2><div class="row"><span class="d">Projet personnel</span><div><b>Eternity Optique</b> : site web, design des lunettes et film promo (<a href="https://eternityoptique.netlify.app">eternityoptique.netlify.app</a>)</div></div><div class="row"><span class="d">BTS SIO</span><div><b>Exposé OWASP</b> : page HTML/CSS sur les 10 principaux risques de sécurité web</div></div><div class="row"><span class="d">Projet personnel</span><div><b>CV web animé</b> : versions normale et 3D en HTML, CSS et JavaScript (<a href="https://mohaahmd38-design.github.io/cv-taekwondo/">mohaahmd38-design.github.io/cv-taekwondo</a>)</div></div></section>
+<section><h2>Compétences</h2><div class="skills"><span class="sk">Web</span><span>HTML5, CSS3, Git et GitHub, déploiement Netlify</span><span class="sk">Systèmes</span><span>Administration de VM Windows et Linux ; sécurité web (OWASP Top 10)</span><span class="sk">Outils</span><span>Scripts d'automatisation, montage vidéo, design</span><span class="sk">Savoir-être</span><span>Rigueur, persévérance, esprit d'équipe, relation client</span></div></section>
+<div class="two"><section><h2>Langues</h2><div>Français : langue maternelle</div><div>Anglais : B1</div></section><section><h2>Centres d'intérêt</h2><div>Taekwondo depuis 10 ans : champion de région AURA (décembre 2023), vice-champion de France juniors (avril 2024), médaillé de bronze aux championnats de France (avril 2025), champion de région senior (Annecy, décembre 2025).</div><div>Compétitions internationales : participation au Dutch Open (Pays-Bas, 8 et 9 mars 2025) et au Belgian Open (Belgique, 15 et 16 mars 2025).</div><div>Cybersécurité, création web et vidéo</div></section></div>
+</article><article class="sheet en" lang="en">
+<header><h1>HAMED Mohamed-Ali</h1><p class="role">BTS SIO student (IT services) · seeking an internship from May 31 to July 2, 2027</p>
+<p class="ct"><span>06 89 16 20 49</span><span>mohaahmd38@gmail.com</span><span>L'Isle-d'Abeau, France (38080)</span><span><a href="https://mohaahmd38-design.github.io/cv-taekwondo/">mohaahmd38-design.github.io/cv-taekwondo</a></span></p></header>
+<section><h2>Profile</h2><p>First-year BTS SIO student (2-year degree in IT services), I am looking for an IT internship (support, networks or development). Passionate about web and cybersecurity, I run my projects from A to Z, from design to going live.</p></section>
+<section><h2>Education</h2><div class="row"><span class="d">Since 2026</span><div><b>BTS SIO (2-year degree in IT services for organisations)</b><br><span class="g">Lycée Ella Fitzgerald, Saint-Romain-en-Gal, France</span></div></div><div class="row"><span class="d">2026</span><div><b>French general baccalaureate · majors in Computer science (NSI) and Mathematics</b><br><span class="g">Lycée Philibert Delorme, France</span></div></div></section>
+<section><h2>Work experience</h2><div class="row"><span class="d">Ongoing</span><div><b>Independent seller</b> <i>· Vinted</i></div></div><div class="row"><span class="d">Ongoing</span><div><b>Assistant taekwondo coach</b> <i>· TKD IDA (Taekwondo L'Isle-d'Abeau)</i><ul><li>Helping run training sessions; federal instructor diploma in progress</li></ul></div></div></section>
+<section><h2>Projects</h2><div class="row"><span class="d">Personal project</span><div><b>Eternity Optique</b>: website, glasses design and promo film (<a href="https://eternityoptique.netlify.app">eternityoptique.netlify.app</a>)</div></div><div class="row"><span class="d">BTS SIO</span><div><b>OWASP presentation</b>: HTML/CSS page on the 10 main web security risks</div></div><div class="row"><span class="d">Personal project</span><div><b>Animated web CV</b>: normal and 3D versions in HTML, CSS and JavaScript (<a href="https://mohaahmd38-design.github.io/cv-taekwondo/">mohaahmd38-design.github.io/cv-taekwondo</a>)</div></div></section>
+<section><h2>Skills</h2><div class="skills"><span class="sk">Web</span><span>HTML5, CSS3, Git and GitHub, Netlify deployment</span><span class="sk">Systems</span><span>Windows and Linux VM administration; web security (OWASP Top 10)</span><span class="sk">Tools</span><span>Automation scripts, video editing, design</span><span class="sk">Soft skills</span><span>Rigour, perseverance, team spirit, customer relations</span></div></section>
+<div class="two"><section><h2>Languages</h2><div>French: native</div><div>English: B1</div></section><section><h2>Interests</h2><div>Taekwondo for 10 years: Auvergne-Rhône-Alpes regional champion (December 2023), French junior vice-champion (April 2024), bronze medal at the French championships (April 2025), regional senior champion (Annecy, December 2025).</div><div>International competitions: Dutch Open (Netherlands, March 8 and 9, 2025) and Belgian Open (Belgium, March 15 and 16, 2025).</div><div>Cybersecurity, web and video creation</div></section></div>
+</article></div><!--/printcv-->
 </body>
 </html>
