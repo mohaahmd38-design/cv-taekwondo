@@ -55,6 +55,15 @@ body.leaving::after{content:"";position:fixed;inset:0;z-index:999;background:#07
 .end.on{opacity:1;pointer-events:auto}
 .end div{background:#0d0d11f0;border:1px solid #ffffff2e;border-radius:12px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:8px 22px;font-weight:700}
 .end span{color:var(--gold)}
+.pop{position:fixed;left:50%;top:30%;z-index:6;transform:translate(-50%,-50%);pointer-events:none;text-align:center;white-space:nowrap;perspective:600px}
+.pop .kr{display:block;font:700 clamp(70px,13vw,150px)/1 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--gold);text-shadow:0 0 30px #d4a92a88,0 8px 30px #000;opacity:0}
+.pop .w{display:block;margin-top:6px;font:400 clamp(26px,4vw,44px)/1 Anton,Impact,sans-serif;color:#fff;text-shadow:0 4px 20px #000}
+.pop .w i{display:inline-block;font-style:normal;opacity:0;transform-origin:50% 100%}
+.pop.go .kr{animation:popk 1.5s cubic-bezier(.2,.9,.3,1.3) forwards}
+.pop.go .w i{animation:popl 1.5s cubic-bezier(.2,.9,.3,1.4) forwards}
+@keyframes popk{0%{opacity:0;transform:scale(.2) rotateY(-90deg)}22%{opacity:1;transform:scale(1.15) rotateY(0)}35%{transform:scale(1)}75%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.4) translateY(-30px)}}
+@keyframes popl{0%{opacity:0;transform:translateY(30px) rotateX(-100deg) scale(.4)}25%{opacity:1;transform:translateY(-8px) rotateX(10deg) scale(1.15)}38%{transform:none}75%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-20px)}}
+.pop .w i.sp{width:.3em}
 .fallback{position:fixed;inset:0;display:none;place-items:center;text-align:center;padding:24px;z-index:9}
 .nogl .fallback{display:grid}
 .nogl #scene,.nogl .cards,.nogl .hint{display:none}
@@ -114,6 +123,7 @@ body>*:not(#printcv){display:none!important}
   <article class="c3"><div class="n">여섯 · Yeoseot</div><h2><span class="fr">Compétences</span><span class="en" lang="en">Skills</span></h2><p><span class="fr">HTML5, CSS3, Git et GitHub, Netlify · VM Windows et Linux · OWASP Top 10 · scripts d'automatisation, montage vidéo · français natif, anglais B1</span><span class="en" lang="en">HTML5, CSS3, Git and GitHub, Netlify · Windows and Linux VMs · OWASP Top 10 · automation scripts, video editing · French native, English B1</span></p></article>
 </div>
 
+<div class="pop" id="pop" aria-hidden="true"></div>
 <div class="end" id="end"><div><span>Contact</span>06 89 16 20 49 · mohaahmd38@gmail.com · L'Isle-d'Abeau (38080)</div></div>
 <div id="spacer"></div>
 <div class="fallback"><p><span class="fr">La 3D n'est pas disponible sur cet appareil.</span><span class="en" lang="en">3D is not available on this device.</span><br><a href="https://mohaahmd38-design.github.io/cv-taekwondo/" style="color:#d9b24a"><span class="fr">Voir le CV animé</span><span class="en" lang="en">See the animated CV</span></a></p></div>
@@ -309,6 +319,28 @@ body>*:not(#printcv){display:none!important}
     const anchors = cards.map((_, i) => 2.3 + i * ((A_MAX - 3.2) / (cards.length - 1)));
     const hint = document.getElementById('hint'), prog = document.getElementById('prog'), end = document.getElementById('end');
 
+    // ---- lettres 3D qui jaillissent de la ceinture ----
+    const GLY = [...'태권도예의인내극기HAMEDTKD'];
+    const glyTex = GLY.map((ch, i) => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+      g.font = (/[A-Z]/.test(ch) ? '400 96px Anton,Impact,sans-serif' : '700 88px "Noto Sans KR","Apple SD Gothic Neo",sans-serif');
+      g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = '#000'; g.shadowBlur = 10;
+      g.fillStyle = i % 3 === 0 ? '#ffffff' : (i % 3 === 1 ? '#e8b931' : '#d8353b'); g.fillText(ch, 64, 70);
+      const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; return t; });
+    const flyers = [];
+    for (let i = 0; i < 70; i++) { const m = new THREE.SpriteMaterial({ map: glyTex[i % GLY.length], transparent: true, depthWrite: false, opacity: 0 });
+      const sp = new THREE.Sprite(m); sp.visible = false; sp.userData = { life: 0, max: 1, vel: new THREE.Vector3(), spin: 0 }; scene.add(sp); flyers.push(sp); }
+    let fi = 0;
+    const emit = (pos, n, power) => { for (let k = 0; k < n; k++) { const sp = flyers[fi++ % flyers.length]; const u = sp.userData;
+      sp.material.map = glyTex[Math.floor(Math.random() * GLY.length)]; sp.position.copy(pos);
+      const an = Math.random() * Math.PI * 2; u.vel.set(Math.cos(an) * power * (0.4 + Math.random()), power * (1.2 + Math.random() * 1.4), Math.sin(an) * power * (0.4 + Math.random()));
+      u.life = 0; u.max = 1.4 + Math.random() * 1.2; u.size = 0.22 + Math.random() * 0.3; u.spin = (Math.random() - .5) * 4; sp.visible = true; } };
+    const popEl = document.getElementById('pop');
+    const bigPop = c => { if (reduce) return; const nEl = c.querySelector('.n'), h = [...c.querySelectorAll('h2 > span')].find(e => getComputedStyle(e).display !== 'none') || c.querySelector('h2');
+      const kr = (nEl ? nEl.textContent.split('·')[0] : '').trim();
+      popEl.innerHTML = '<span class="kr">' + kr + '</span><span class="w">' + [...h.textContent].map((ch, i) => '<i' + (ch === ' ' ? ' class="sp"' : '') + ' style="animation-delay:' + (0.12 + i * 0.045) + 's">' + (ch === ' ' ? '&nbsp;' : ch.replace(/</g, '&lt;')) + '</i>').join('') + '</span>';
+      popEl.classList.remove('go'); void popEl.offsetWidth; popEl.classList.add('go'); };
+    const popT = [];
+    let lastT = 0, kick = 0;
     let target = 0, cur = reduce ? 0 : 0, mx = 0, my = 0;
     const readScroll = () => { const max = Math.max(1, root.scrollHeight - innerHeight); target = Math.min(1, Math.max(0, scrollY / max)); };
     addEventListener('scroll', readScroll, { passive: true });
@@ -338,6 +370,20 @@ body>*:not(#printcv){display:none!important}
       if (intro > 0) look.lerp(new THREE.Vector3(0, TOP - 1.2, 0), intro * intro);
       camera.lookAt(look);
 
+      const dt = Math.min(0.05, lastT ? (t - lastT) / 1000 : 0.016); lastT = t;
+      if (!reduce) {
+        const speed = Math.abs(target - cur);
+        if (speed > 0.0015 && Math.random() < Math.min(0.35, speed * 25)) emit(hp, 1, 1.1);
+        if (Math.random() < 0.012) emit(hp, 1, 0.8);
+        flyers.forEach(sp => { if (!sp.visible) return; const u = sp.userData; u.life += dt;
+          if (u.life >= u.max) { sp.visible = false; return; }
+          u.vel.y -= 1.6 * dt; u.vel.multiplyScalar(1 - 0.6 * dt); sp.position.addScaledVector(u.vel, dt);
+          const k = u.life / u.max, grow = Math.min(1, u.life * 5);
+          sp.scale.setScalar(u.size * grow * (1 + k * 0.4)); sp.material.rotation += u.spin * dt;
+          sp.material.opacity = Math.min(1, u.life * 6) * (1 - k * k); });
+        kick *= Math.pow(0.02, dt);
+        if (kick > 0.001) { camera.fov += kick * 6; camera.updateProjectionMatrix(); camera.fov -= kick * 6; } else if (kick > 0) { kick = 0; camera.updateProjectionMatrix(); }
+      }
       sprites.forEach(s => { s.position.y = s.userData.base + (reduce ? 0 : Math.sin(t / 1600 + s.userData.ph) * 0.25); });
 
       const W2 = innerWidth / 2, H2 = innerHeight / 2;
@@ -346,14 +392,16 @@ body>*:not(#printcv){display:none!important}
         const d = head - a;
         const op = Math.max(0, Math.min(1, (d + 0.2) / 0.5)) * Math.max(0, Math.min(1, (2.4 - d) / 0.9));
         v.copy(P(a)).add(new THREE.Vector3(Math.cos(a) * 1.6, 0.9, Math.sin(a) * 1.6)).project(camera);
-        if (v.z > 1 || op <= 0) { c.style.opacity = 0; return; }
+        if (v.z > 1 || op <= 0) { c.style.opacity = 0; if (op <= 0) popT[i] = -1; return; }
+        if (!(popT[i] >= 0)) { popT[i] = t; if (!reduce && cur > 0.02) { emit(P(a), 14, 2); kick = 1; bigPop(c); } }
+        const pe = reduce ? 1 : Math.min(1, (t - popT[i]) / 750), e1 = pe - 1, eb = 1 + 2.4 * e1 * e1 * e1 + 1.4 * e1 * e1;
         const x = v.x * W2 + W2, y = -v.y * H2 + H2;
         const sc = Math.max(0.72, Math.min(1, 1.15 - (camera.position.distanceTo(P(a)) - 8) * 0.04));
         const cx = Math.max(12, Math.min(innerWidth - c.offsetWidth * sc - 12, x - c.offsetWidth * sc / 2));
         const cy = Math.max(64, Math.min(innerHeight - c.offsetHeight * sc - 80, y - c.offsetHeight * sc));
-        c.style.transform = 'translate(' + cx + 'px,' + cy + 'px) scale(' + sc + ')';
+        c.style.transform = 'translate(' + cx + 'px,' + cy + 'px) scale(' + sc + ') perspective(900px) rotateY(' + ((1 - eb) * -80) + 'deg) rotateX(' + ((1 - eb) * 25) + 'deg) scale(' + (0.45 + 0.55 * eb) + ')';
         c.style.transformOrigin = '0 0';
-        c.style.opacity = op;
+        c.style.opacity = op * Math.min(1, pe * 3);
       });
       hint.style.opacity = Math.max(0, 1 - cur * 14);
       prog.style.width = (cur * 100) + '%';
