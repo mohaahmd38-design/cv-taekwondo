@@ -149,15 +149,15 @@ body>*:not(#printcv){display:none!important}
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x07070a);
-    scene.fog = new THREE.Fog(0x0b0b0e, 30, 70);
+    scene.fog = new THREE.Fog(0x07070a, 22, 55);
     const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 120);
 
-    scene.add(new THREE.HemisphereLight(0xdfe6ff, 0x0a0b10, 0.45));
+    scene.add(new THREE.HemisphereLight(0xc9d2ff, 0x0a0b10, 0.28));
     const key = new THREE.DirectionalLight(0xfff4e6, 1.0); key.position.set(9, 18, 7);
     key.castShadow = true; key.shadow.mapSize.set(2048, 2048);
     Object.assign(key.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 60 });
     key.shadow.bias = -0.0005; scene.add(key);
-    const fill = new THREE.DirectionalLight(0x9fb4ff, 0.45); fill.position.set(-10, 6, -8); scene.add(fill);
+    const fill = new THREE.DirectionalLight(0x8fa6ff, 0.3); fill.position.set(-10, 6, -8); scene.add(fill);
     const rim = new THREE.PointLight(0xd9b24a, 1.1, 22); scene.add(rim);
 
     // helix path of the belt
@@ -238,31 +238,39 @@ body>*:not(#printcv){display:none!important}
     const grain = (g, w, h, n, a) => { for (let i = 0; i < n; i++) { g.fillStyle = `rgba(${Math.random() < .5 ? '0,0,0' : '255,255,255'},${Math.random() * a})`; g.fillRect(Math.random() * w, Math.random() * h, 1.5, 1.5); } };
     // EVA puzzle mats, 1 m tiles
     const matC = cv(512, 512, (g, w) => {
-      const cols = ['#173373', '#7a1820'];
+      const cols = ['#1b1c21', '#212228'];
       for (let y = 0; y < 2; y++) for (let x = 0; x < 2; x++) { g.fillStyle = cols[(x + y) % 2]; g.fillRect(x * 256, y * 256, 256, 256); }
-      grain(g, w, w, 9000, .06);
-      g.strokeStyle = 'rgba(0,0,0,.55)'; g.lineWidth = 3;
-      for (let k = 0; k <= 2; k++) { g.beginPath(); for (let t = 0; t <= 512; t += 4) { const o = Math.sin(t / 256 * Math.PI * 8) > .7 ? 6 : 0; g.lineTo(k * 256 + o, t); } g.stroke(); g.beginPath(); for (let t = 0; t <= 512; t += 4) { const o = Math.sin(t / 256 * Math.PI * 8) > .7 ? 6 : 0; g.lineTo(t, k * 256 + o); } g.stroke(); }
+      grain(g, w, w, 14000, .05);
+      g.strokeStyle = 'rgba(0,0,0,.7)'; g.lineWidth = 2;
+      for (let k = 0; k <= 2; k++) { g.beginPath(); g.moveTo(k * 256, 0); g.lineTo(k * 256, 512); g.stroke(); g.beginPath(); g.moveTo(0, k * 256); g.lineTo(512, k * 256); g.stroke(); }
     });
-    const floor = new THREE.Mesh(new THREE.PlaneGeometry(HS * 2, HS * 2), new THREE.MeshStandardMaterial({ map: tex(matC, HS, HS), roughness: 0.96, color: 0x7c7c7c }));
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(HS * 2, HS * 2), new THREE.MeshStandardMaterial({ map: tex(matC, HS, HS), roughness: 0.55, metalness: 0.1 }));
     floor.rotation.x = -Math.PI / 2; floor.position.y = FL; floor.receiveShadow = true; scene.add(floor);
+    const spot = new THREE.SpotLight(0xffe2b0, 0.55, 40, 0.62, 0.7, 1.2); spot.position.set(0, CEIL - 0.3, 0); spot.target.position.set(0, FL, 0);
+    scene.add(spot, spot.target);
+    const ringR = RA(A_MAX) + 1.1;
+    const goldLine = new THREE.Mesh(new THREE.RingGeometry(ringR, ringR + 0.08, 160), new THREE.MeshBasicMaterial({ color: 0xc9a23a }));
+    goldLine.rotation.x = -Math.PI / 2; goldLine.position.y = FL + 0.01; scene.add(goldLine);
+    const inner = new THREE.Mesh(new THREE.CircleGeometry(ringR, 160), new THREE.MeshStandardMaterial({ color: 0x1a1b20, roughness: 0.85, metalness: 0 }));
+    inner.rotation.x = -Math.PI / 2; inner.position.y = FL + 0.005; inner.receiveShadow = true; scene.add(inner);
     // walls : plaster above, wooden wainscot below
     const wallC = cv(1024, 512, (g, w, h) => {
-      g.fillStyle = '#b9b0a0'; g.fillRect(0, 0, w, h); grain(g, w, h, 30000, .05);
-      const wh = h * 1.2 / 8; g.fillStyle = '#5b3a22'; g.fillRect(0, h - wh, w, wh);
-      for (let x = 0; x < w; x += 24) { g.fillStyle = `rgba(0,0,0,${.12 + (x * 31 % 7) / 60})`; g.fillRect(x, h - wh, 2, wh); }
-      grain(g, w, wh, 6000, .08);
-      g.fillStyle = '#3d2615'; g.fillRect(0, h - wh - 10, w, 10);
+      for (let x = 0; x < w; x += 32) { const v = 22 + ((x * 37) % 11); g.fillStyle = `rgb(${v + 14},${v + 6},${v})`; g.fillRect(x, 0, 32, h);
+        g.fillStyle = 'rgba(0,0,0,.55)'; g.fillRect(x, 0, 3, h); }
+      grain(g, w, h, 30000, .06);
+      for (let i = 0; i < 260; i++) { g.strokeStyle = `rgba(0,0,0,${Math.random() * .25})`; g.beginPath(); const x = Math.random() * w; g.moveTo(x, 0); g.bezierCurveTo(x + 4, h / 3, x - 4, h * 2 / 3, x + 2, h); g.stroke(); }
+      const wh = h * 1.2 / 8; g.fillStyle = '#0e0e10'; g.fillRect(0, h - wh, w, wh);
+      g.fillStyle = '#b8902f'; g.fillRect(0, h - wh - 4, w, 3);
     });
-    const wallM = new THREE.MeshStandardMaterial({ map: tex(wallC, 3, 1), roughness: 0.9 });
+    const wallM = new THREE.MeshStandardMaterial({ map: tex(wallC, 3, 1), roughness: 0.7 });
     const walls = [[0, -HS, 0], [HS, 0, -Math.PI / 2], [0, HS, Math.PI], [-HS, 0, Math.PI / 2]];
     walls.forEach(([x, z, ry]) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(HS * 2, 8), wallM); m.position.set(x, FL + 4, z); m.rotation.y = ry; m.receiveShadow = true; scene.add(m); });
     // ceiling with light panels
-    const ceil = new THREE.Mesh(new THREE.PlaneGeometry(HS * 2, HS * 2), new THREE.MeshStandardMaterial({ color: 0x2a2a2e, roughness: 1 }));
+    const ceil = new THREE.Mesh(new THREE.PlaneGeometry(HS * 2, HS * 2), new THREE.MeshStandardMaterial({ color: 0x0d0d10, roughness: 1 }));
     ceil.rotation.x = Math.PI / 2; ceil.position.y = CEIL; scene.add(ceil);
-    const panelM = new THREE.MeshBasicMaterial({ color: 0xfff6e8 });
+    const panelM = new THREE.MeshBasicMaterial({ color: 0x8a7a62 });
     for (let ix = -1; ix <= 1; ix++) for (let iz = -1; iz <= 1; iz += 2) { if (false) continue; const p = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 0.9), panelM); p.rotation.x = Math.PI / 2; p.position.set(ix * 9, CEIL - 0.02, iz * 7); scene.add(p);
-      const l = new THREE.PointLight(0xfff1dc, 0.22, 20, 1.6); l.position.set(ix * 9, CEIL - 0.6, iz * 7); scene.add(l); }
+      const l = new THREE.PointLight(0xffd9a8, 0.12, 20, 1.6); l.position.set(ix * 9, CEIL - 0.6, iz * 7); scene.add(l); }
     key.position.set(6, CEIL - 0.5, 4); key.target.position.set(0, FL, 0); scene.add(key.target);
     // mirror wall (east)
     const mirror = new THREE.Mesh(new THREE.PlaneGeometry(22, 2.6), new THREE.MeshStandardMaterial({ color: 0x9aa3ad, metalness: 1, roughness: 0.08 }));
@@ -270,7 +278,7 @@ body>*:not(#printcv){display:none!important}
     const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 22, 12), new THREE.MeshStandardMaterial({ color: 0x8a6a45, roughness: 0.5 }));
     rail.rotation.x = Math.PI / 2; rail.position.set(HS - 0.35, FL + 1.1, 0); scene.add(rail);
     // windows (south), evening light
-    const winC = cv(256, 256, (g) => { const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#2b3f63'); gr.addColorStop(1, '#a4704a'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); g.fillStyle = '#1a1410'; g.fillRect(124, 0, 8, 256); g.fillRect(0, 124, 256, 8); g.lineWidth = 16; g.strokeStyle = '#1a1410'; g.strokeRect(0, 0, 256, 256); });
+    const winC = cv(256, 256, (g) => { const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#050913'); gr.addColorStop(1, '#16233f'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(255,255,255,${Math.random() * .8})`; g.fillRect(Math.random() * 256, Math.random() * 170, 1.5, 1.5); } g.fillStyle = '#1a1410'; g.fillRect(124, 0, 8, 256); g.fillRect(0, 124, 256, 8); g.lineWidth = 16; g.strokeStyle = '#1a1410'; g.strokeRect(0, 0, 256, 256); });
     const winM = new THREE.MeshBasicMaterial({ map: tex(winC, 1, 1) });
     [-8, 0, 8].forEach(x => { const m = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 2.6), winM); m.position.set(x, FL + 3.8, HS - 0.03); m.rotation.y = Math.PI; scene.add(m); });
     // banners on the walls
