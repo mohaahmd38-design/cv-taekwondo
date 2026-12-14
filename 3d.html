@@ -281,6 +281,48 @@ body>*:not(#printcv){display:none!important}
     const winC = cv(256, 256, (g) => { const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#050913'); gr.addColorStop(1, '#16233f'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(255,255,255,${Math.random() * .8})`; g.fillRect(Math.random() * 256, Math.random() * 170, 1.5, 1.5); } g.fillStyle = '#1a1410'; g.fillRect(124, 0, 8, 256); g.fillRect(0, 124, 256, 8); g.lineWidth = 16; g.strokeStyle = '#1a1410'; g.strokeRect(0, 0, 256, 256); });
     const winM = new THREE.MeshBasicMaterial({ map: tex(winC, 1, 1) });
     [-8, 0, 8].forEach(x => { const m = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 2.6), winM); m.position.set(x, FL + 3.8, HS - 0.03); m.rotation.y = Math.PI; scene.add(m); });
+    // ---- cerisiers sakura dans les coins + pétales qui tombent ----
+    {
+      let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      const barkM = new THREE.MeshStandardMaterial({ color: 0x2b1a14, roughness: 0.9 });
+      const bloomG = new THREE.IcosahedronGeometry(0.32, 0);
+      const bloomM = new THREE.MeshStandardMaterial({ roughness: 0.8, emissive: 0x4a1028, emissiveIntensity: 0.55 });
+      const pinks = [0xffc0d6, 0xf7a1c0, 0xffd9e6, 0xee8fb3, 0xffb3cf].map(c => new THREE.Color(c));
+      const tips = [];
+      const branch = (base, dir, len, rad, depth, grp) => {
+        const end = base.clone().addScaledVector(dir, len);
+        const g = new THREE.CylinderGeometry(rad * 0.7, rad, len, 7); g.translate(0, len / 2, 0);
+        const m = new THREE.Mesh(g, barkM); m.position.copy(base); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir); m.castShadow = true; grp.add(m);
+        if (depth === 0) { tips.push(end); return; }
+        const n = depth > 2 ? 2 : 3;
+        for (let i = 0; i < n; i++) {
+          const d = dir.clone().add(new THREE.Vector3((rnd() - .5) * 1.4, 0.15 + rnd() * 0.35, (rnd() - .5) * 1.4)).normalize();
+          branch(end, d, len * (0.62 + rnd() * 0.2), rad * 0.62, depth - 1, grp);
+        }
+        if (depth < 3) tips.push(end);
+      };
+      const spots = [[-HS + 3.2, -HS + 3.2], [HS - 3.2, -HS + 3.2], [-HS + 3.2, HS - 3.2], [HS - 3.2, HS - 3.2], [-HS + 3.2, 0.5 - 9], [HS - 3.6, 9]];
+      const grp = new THREE.Group(); scene.add(grp);
+      spots.forEach(([x, z]) => branch(new THREE.Vector3(x, FL, z), new THREE.Vector3((rnd() - .5) * .2, 1, (rnd() - .5) * .2).normalize(), 3.1, 0.38, 4, grp));
+      const per = 14, blooms = new THREE.InstancedMesh(bloomG, bloomM, tips.length * per);
+      const mtx = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(), pos = new THREE.Vector3();
+      let k = 0;
+      tips.forEach(t => { for (let j = 0; j < per; j++) {
+        pos.set(t.x + (rnd() - .5) * 1.8, Math.min(CEIL - 0.4, t.y + (rnd() - .3) * 0.9), t.z + (rnd() - .5) * 1.8);
+        q.setFromEuler(new THREE.Euler(rnd() * 6, rnd() * 6, rnd() * 6)); const s = 0.8 + rnd() * 1.1; sc.set(s, s * 0.8, s);
+        mtx.compose(pos, q, sc); blooms.setMatrixAt(k, mtx); blooms.setColorAt(k, pinks[Math.floor(rnd() * pinks.length)]); k++; } });
+      blooms.castShadow = true; grp.add(blooms);
+      tips.length = 0;
+      // falling petals
+      const PN = 420, pp = new Float32Array(PN * 3), pv = [];
+      for (let i = 0; i < PN; i++) { pp.set([(rnd() - .5) * HS * 1.9, FL + rnd() * 7.6, (rnd() - .5) * HS * 1.9], i * 3); pv.push(0.25 + rnd() * 0.45, rnd() * 6.28); }
+      const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pp, 3));
+      const pc = document.createElement('canvas'); pc.width = pc.height = 64; { const g = pc.getContext('2d'); g.fillStyle = '#ffc4da'; g.beginPath(); g.ellipse(32, 32, 26, 15, 0.6, 0, Math.PI * 2); g.fill(); g.fillStyle = '#f39abd'; g.beginPath(); g.ellipse(36, 30, 10, 6, 0.6, 0, Math.PI * 2); g.fill(); }
+      const pt = new THREE.CanvasTexture(pc); pt.encoding = THREE.sRGBEncoding;
+      const petals = new THREE.Points(pg, new THREE.PointsMaterial({ map: pt, size: 0.24, transparent: true, alphaTest: 0.3, depthWrite: false }));
+      scene.add(petals);
+      window.__petals = { pp, pv, pg, PN, top: FL + 7.6, FL };
+    }
     // banners on the walls
     const banner = (txt, sub, x, y, z, ry) => {
       const c = document.createElement('canvas'); c.width = 512; c.height = 1280; const g = c.getContext('2d');
@@ -392,6 +434,11 @@ body>*:not(#printcv){display:none!important}
         kick *= Math.pow(0.02, dt);
         if (kick > 0.001) { camera.fov += kick * 6; camera.updateProjectionMatrix(); camera.fov -= kick * 6; } else if (kick > 0) { kick = 0; camera.updateProjectionMatrix(); }
       }
+      if (!reduce && window.__petals) { const P2 = window.__petals, a = P2.pp;
+        for (let i = 0; i < P2.PN; i++) { const sp = P2.pv[i * 2], ph = P2.pv[i * 2 + 1];
+          a[i * 3 + 1] -= sp * dt; a[i * 3] += Math.sin(t / 900 + ph) * 0.4 * dt; a[i * 3 + 2] += (0.15 + Math.cos(t / 1300 + ph) * 0.3) * dt;
+          if (a[i * 3 + 1] < P2.FL + 0.02) a[i * 3 + 1] = P2.top; }
+        P2.pg.attributes.position.needsUpdate = true; }
       sprites.forEach(s => { s.position.y = s.userData.base + (reduce ? 0 : Math.sin(t / 1600 + s.userData.ph) * 0.25); });
 
       const W2 = innerWidth / 2, H2 = innerHeight / 2;
