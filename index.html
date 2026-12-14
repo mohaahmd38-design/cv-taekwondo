@@ -180,6 +180,11 @@ footer{max-width:1180px;margin:0 auto;padding:16px max(5vw,16px) 28px;color:#a9a
 .contact li{grid-template-columns:minmax(0,1fr);gap:2px}
 .card{box-shadow:4px 4px 0 var(--ink)}
 }
+
+/* ---- pétales de cerisier ---- */
+.petals{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.petal{position:absolute;top:-30px;width:14px;height:10px;border-radius:70% 0 70% 0;background:radial-gradient(circle at 30% 30%,#ffe3ee,#f6a7c4 70%);opacity:.85;will-change:transform}
+@media print{.petals{display:none!important}}
 </style>
 
 
@@ -462,6 +467,25 @@ body>*:not(#printcv){display:none!important}
   };
   window.addEventListener('scroll', spy, { passive: true });
   spy();
+
+  if (!reduce) {
+    const box = document.createElement('div'); box.className = 'petals'; box.setAttribute('aria-hidden', 'true'); document.body.appendChild(box);
+    const N = innerWidth < 700 ? 14 : 26;
+    for (let i = 0; i < N; i++) {
+      const p = document.createElement('span'); p.className = 'petal'; box.appendChild(p);
+      const fall = () => {
+        const x = Math.random() * innerWidth, drift = (Math.random() - .3) * 260, s = .6 + Math.random() * .9, d = 9000 + Math.random() * 9000, r = Math.random() * 360;
+        p.style.left = x + 'px'; p.style.transform = 'scale(' + s + ')';
+        const a = p.animate([
+          { transform: 'translate(0,0) rotate(' + r + 'deg) rotateY(0deg) scale(' + s + ')' },
+          { transform: 'translate(' + drift * .5 + 'px,' + innerHeight * .5 + 'px) rotate(' + (r + 180) + 'deg) rotateY(180deg) scale(' + s + ')', offset: .5 },
+          { transform: 'translate(' + drift + 'px,' + (innerHeight + 60) + 'px) rotate(' + (r + 360) + 'deg) rotateY(360deg) scale(' + s + ')' }
+        ], { duration: d, delay: i === -1 ? 0 : 0, easing: 'linear' });
+        a.onfinish = fall;
+      };
+      setTimeout(fall, Math.random() * 12000);
+    }
+  }
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   if (!reduce) {
