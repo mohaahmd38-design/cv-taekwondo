@@ -48,11 +48,9 @@ ul{margin:3px 0 0;padding-left:16px}
 <nav class="bar" aria-label="Outils">
   <a href="index.html" data-fr="Retour au CV animé" data-en="Back to the animated CV">Retour au CV animé</a>
   <a href="cv.html" data-fr="CV à imprimer" data-en="Printable CV">CV à imprimer</a>
-  <button type="button" data-l="fr">Français</button>
-  <button type="button" data-l="en">English</button>
   <button type="button" class="print" id="print" data-fr="Imprimer / PDF" data-en="Print / PDF">Imprimer / PDF</button>
 </nav>
-<article class="sheet letter fr" lang="fr">
+<article class="sheet letter" lang="fr">
 <h1 class="lh">HAMED Mohamed-Ali</h1>
 <p class="lc">L'Isle-d'Abeau (38080) · 06 89 16 20 49 · mohaahmd38@gmail.com</p>
 <hr>
@@ -62,31 +60,6 @@ ul{margin:3px 0 0;padding-left:16px}
 <p>Madame, Monsieur,</p><p>Aujourd'hui, presque tout passe par le réseau : un appel, un message, une connexion internet. Derrière chaque forfait, il y a des équipes qui font tourner des infrastructures énormes et qui aident les clients quand quelque chose ne marche pas. C'est ce côté très concret de l'informatique qui me donne envie de rejoindre Orange.</p><p>Actuellement étudiant en première année de BTS Services Informatiques aux Organisations (SIO) au lycée Ella Fitzgerald de Saint-Romain-en-Gal, je suis à la recherche d'un stage du <b>31 mai au 2 juillet 2027</b> afin de mettre en pratique mes connaissances et de découvrir de l'intérieur le fonctionnement d'un grand opérateur.</p><p>En cours, j'administre mes propres machines virtuelles Windows et Linux, je réalise des sites web en HTML et CSS et j'ai étudié les principaux risques de sécurité web (OWASP Top 10). Les réseaux et la cybersécurité sont les domaines qui m'attirent le plus, et j'aimerais voir comment une entreprise comme la vôtre gère son réseau, sa sécurité et l'assistance à ses clients. En dehors des cours, je mène aussi mes propres projets, comme mon CV web animé que j'ai créé et mis en ligne sur GitHub.</p><p>Je pratique le taekwondo en compétition depuis dix ans. Vice-champion de France juniors en 2024, j'y ai appris la rigueur, la persévérance et à garder mon calme sous pression. Entraîneur assistant dans mon club, je sais expliquer les choses simplement et accompagner les autres, ce qui me semble utile face à un client qui rencontre un problème. Mon activité de vente sur Vinted m'a aussi habitué à répondre vite et poliment aux clients.</p><p>Je ne vois pas ce stage comme une simple étape de ma formation, mais comme l'occasion de participer à des missions concrètes et d'apprendre auprès de professionnels expérimentés. Je serais ravi de pouvoir échanger avec vous afin de vous présenter plus en détail ma motivation.</p><p>Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées.</p>
 <p class="sign">HAMED Mohamed-Ali</p>
 </article>
-<article class="sheet letter en" lang="en">
-<h1 class="lh">HAMED Mohamed-Ali</h1>
-<p class="lc">L'Isle-d'Abeau (38080), France · +33 6 89 16 20 49 · mohaahmd38@gmail.com</p>
-<hr>
-<p class="addr">Orange<br>111 quai du Président Roosevelt<br>92130 Issy-les-Moulineaux, France</p>
-<p class="place">L'Isle-d'Abeau, December 14, 2026</p>
-<p class="obj">Subject: Application for an IT internship from May 31 to July 2, 2027</p>
-<p>Dear Sir or Madam,</p><p>Today, almost everything goes through the network: a call, a text, an internet connection. Behind every mobile plan, there are teams running huge infrastructures and helping customers when something goes wrong. It is this very concrete side of IT that makes me want to join Orange.</p><p>I am currently a first-year student in a BTS SIO, a two-year French degree in IT services, at Lycée Ella Fitzgerald in Saint-Romain-en-Gal. I am looking for an internship from <b>May 31 to July 2, 2027</b> to put my knowledge into practice and to see from the inside how a major telecom operator works.</p><p>In class, I manage my own Windows and Linux virtual machines, I build websites in HTML and CSS and I have studied the main web security risks (OWASP Top 10). Networks and cybersecurity are the fields that interest me most, and I would like to see how a company like yours runs its network, its security and its customer support. Outside class, I also carry out my own projects, such as my animated web CV, which I built and published on GitHub.</p><p>I have competed in taekwondo for ten years. As French junior vice-champion in 2024, I learned discipline, perseverance and how to stay calm under pressure. As an assistant coach at my club, I know how to explain things simply and support others, which I think is useful when a customer has a problem. Selling online on Vinted has also taught me to answer customers quickly and politely.</p><p>I do not see this internship as just one step in my studies, but as a chance to take part in real tasks and to learn from experienced professionals. I would be glad to meet you and tell you more about my motivation.</p><p>Yours faithfully,</p>
-<p class="sign">HAMED Mohamed-Ali</p>
-</article>
-<script>
-{
-  const root = document.documentElement;
-  const set = l => { root.dataset.lang = l; root.lang = l;
-    document.querySelectorAll('[data-l]').forEach(b => b.classList.toggle('on', b.dataset.l === l));
-    document.querySelectorAll('[data-fr]').forEach(el => { el.textContent = l === 'en' ? el.dataset.en : el.dataset.fr; });
-    document.title = l === 'en' ? document.body.dataset.ten : document.body.dataset.tfr;
-    try { localStorage.setItem('cv-lang', l); } catch (e) {} };
-  document.querySelectorAll('[data-l]').forEach(b => b.addEventListener('click', () => set(b.dataset.l)));
-  document.getElementById('print').addEventListener('click', () => window.print());
-  let l = 'fr';
-  try { l = localStorage.getItem('cv-lang') || 'fr'; } catch (e) {}
-  if (location.hash === '#en') l = 'en'; if (location.hash === '#fr') l = 'fr';
-  set(l);
-}
-</script>
+<script>document.getElementById('print').addEventListener('click', () => window.print());</script>
 </body>
 </html>
